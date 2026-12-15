@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OM</title>
+<meta name="author" content="Om Silwal">
+<meta name="copyright" content="© 2026 Om Silwal. All rights reserved.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,800;1,400;1,600&family=Outfit:wght@200;300;400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -305,6 +307,12 @@ body:not([data-view="home"]) .corner{display:none}
 .c-resume .go{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);transition:color .45s,transform .45s var(--ease)}
 .c-resume:hover .go{color:var(--sage);transform:translateX(6px)}
 
+.copyright{margin-top:86px;border-top:1px solid var(--ink);padding-top:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 24px}
+.copyright .k{grid-row:span 2;padding-top:3px}
+.copyright p{font-size:13.5px;line-height:1.65;color:#3c3a30;max-width:84ch}
+.copyright p b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.copyright{grid-template-columns:1fr}.copyright .k{grid-row:auto}}
+.home-hint .copy{color:var(--ink);opacity:.55}
 /* ── hello: the first screen ───────────────────────────── */
 .hello{position:fixed;inset:0;z-index:350;background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;
   padding:18px var(--pad) 26px;overflow:hidden;clip-path:inset(0 0 0 0);
@@ -403,7 +411,7 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
   </div>
   <div class="h-bottom content-out">
     <span class="fade" style="--d:2s">Best with a mouse · sound off · press Enter ↵</span>
-    <span class="fade" style="--d:2.05s">ॐ — the sound of everything</span>
+    <span class="fade" style="--d:2.05s;text-align:right">ॐ — the sound of everything<br>© 2026 Om Silwal · All rights reserved</span>
   </div>
 </div>
 
@@ -427,7 +435,7 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
       <img class="om-bg" src="om-symbol.png" alt="" aria-hidden="true">
       <div class="hero-cut" aria-hidden="true"><span>everything</span><span>all at once</span></div>
       <div class="hero-note">OM · AUM&nbsp;&nbsp;ॐ<br><b>the sound of everything</b> — the whole of existence</div>
-      <div class="home-hint">Select a node to enter.<br>A constellation, not a menu.</div>
+      <div class="home-hint">Select a node to enter.<br>A constellation, not a menu.<br><span class="copy">© 2026 Om Silwal</span></div>
       <div class="constellation" id="cz">
         <svg class="cz-lines" id="czLines" aria-hidden="true"></svg>
         <button class="node" data-x="18" data-y="30" data-go="qualities"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">00</span><span class="ttl">Unique Qualities</span></span></button>
@@ -651,8 +659,13 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
         </a>
       </aside>
     </div>
+    <div class="copyright" id="copyright">
+      <div class="k">Copyright</div>
+      <p><b>© 2026 Om Silwal. All rights reserved.</b> The design, writing, code, photographs and video on this site are my original work unless noted below. Please don't copy, republish or reuse them without written permission — if you'd like to use something, send a message through the form above and ask.</p>
+      <p>The work in the Portfolio and Capstone was made by me through ALdehyde. Project names and brands shown there — Ryvi, Travauxus, Avalon, a5 Consulting, Budd's Auto Repair and Real G's Barbershop — belong to their respective owners and appear only as examples of my work. Artists named on the Music page are referenced for commentary; their names and music belong to them. ITA and UW–Madison are named to describe my own experience, not as an endorsement.</p>
+    </div>
     <div class="colophon">
-      <span>© 2026 Om Silwal<br>All rights reserved.</span>
+      <span>Designed &amp; built<br>by Om Silwal.</span>
       <span>Set in Schibsted Grotesk,<br>Outfit &amp; JetBrains Mono.</span>
       <span>Concept: constellation index.<br>After the APES project.</span>
     </div>
