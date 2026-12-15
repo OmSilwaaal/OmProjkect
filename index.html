@@ -75,9 +75,11 @@ body:not([data-view="home"]) .corner{display:none}
 #home{height:100vh;overflow:hidden;position:relative}
 .stage{position:absolute;inset:0}
 .constellation{position:absolute;inset:0;transition:transform 1s var(--ease)}
-.cz-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cz-lines line{stroke:rgba(22,21,15,.30);stroke-width:1.3;vector-effect:non-scaling-stroke;transition:stroke .35s,stroke-width .35s}
-.cz-lines line.hot{stroke:var(--olive);stroke-width:1.8}
+.cz-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+/* the lines are hanging strings: slack by default, pulled taut while hovered (stroke width is set per frame) */
+.cz-lines path{fill:none;stroke:rgba(22,21,15,.32);stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.cz-lines path.hot{stroke:var(--olive)}
+.stage.on-rope{cursor:grab}
 .node{position:absolute;width:0;height:0;z-index:5;will-change:transform}
 .node .hit{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%}
 .node .dot{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);transition:background .3s,transform .3s}
@@ -128,16 +130,10 @@ body:not([data-view="home"]) .corner{display:none}
 .row .c-t{font-weight:600;font-size:clamp(16px,2vw,21px);letter-spacing:-.01em}
 .row .c-d{color:var(--mute);font-size:14.5px;line-height:1.4}
 .row .c-y{font-family:var(--mono);font-size:12px;color:var(--mute);justify-self:end}
-.row .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);display:inline-block;margin-top:5px}
+.row .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--olive);display:block;width:fit-content;margin-top:5px}
 @media(max-width:680px){.row{grid-template-columns:34px 1fr}.row .c-d,.row .c-y{grid-column:2}.row .c-y{justify-self:start;margin-top:2px}}
 .statement{font-weight:800;letter-spacing:-.04em;line-height:.92;font-size:clamp(40px,10vw,136px);max-width:14ch;margin:6px 0 46px}
 .statement i{font-weight:400}.statement em{color:var(--olive);font-style:normal}
-.gal{columns:3 240px;column-gap:14px;margin-top:46px}
-@media(max-width:680px){.gal{columns:2 150px}}
-.ph{position:relative;break-inside:avoid;margin:0 0 14px;border:1px solid #B6B2A4;overflow:hidden;cursor:zoom-in;background:var(--paper-2);background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(22,21,15,.022) 22px 23px);transition:filter .3s}
-.ph:hover{filter:brightness(.97)}.ph img{display:block;width:100%;height:auto}
-.ph figcaption{position:absolute;left:10px;bottom:9px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute);background:var(--paper);padding:2px 6px;border:1px solid #B6B2A4}
-.ph .ar{width:100%}.ph.r1 .ar{padding-top:130%}.ph.r2 .ar{padding-top:75%}.ph.r3 .ar{padding-top:100%}.ph.r4 .ar{padding-top:62%}.ph.r5 .ar{padding-top:145%}
 #lb{position:fixed;inset:0;z-index:600;background:rgba(20,19,14,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #lb.open{display:flex}
 #lb .frame{max-width:80vw;max-height:80vh;border:1px solid rgba(255,255,255,.2);background:#2a2922;color:#cfcbbe;font-family:var(--mono);font-size:12px;padding:60px;letter-spacing:.1em;text-align:center}
@@ -160,11 +156,11 @@ body:not([data-view="home"]) .corner{display:none}
 .pw-card.pw-video{background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pw-play{width:0;height:0;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--paper);margin-left:5px;opacity:.75;transition:opacity .25s}
 .pw-item:hover .pw-play{opacity:1}
-/* ── photography spinning wheel ─────────────────────────── */
+/* ── portfolio spinning wheel ─────────────────────────── */
 .photo-wheel-wrap{position:relative;width:100%;height:800px;display:flex;align-items:center;justify-content:center;margin-top:46px;overflow:hidden}
 .pw-orbit{position:absolute;border-radius:50%;border:1px dashed rgba(22,21,15,.12);pointer-events:none;top:50%;left:50%;transform:translate(-50%,-50%)}
 .photo-wheel{position:absolute;top:50%;left:50%;width:0;height:0}
-.pw-item{position:absolute;width:75px;height:94px;margin-left:-37px;margin-top:-47px;cursor:pointer;z-index:1;will-change:transform}
+.pw-item{position:absolute;width:112px;height:72px;margin-left:-56px;margin-top:-36px;cursor:pointer;z-index:1;will-change:transform}
 .pw-item:hover{z-index:50!important}
 .pw-rotor{width:100%;height:100%;will-change:transform}
 .pw-card{width:100%;height:100%;position:relative;overflow:hidden;border:1px solid rgba(22,21,15,.65);background:var(--paper-2);box-shadow:0 1px 7px rgba(22,21,15,.2);transition:transform .35s var(--ease),box-shadow .35s}
@@ -177,6 +173,101 @@ body:not([data-view="home"]) .corner{display:none}
 .pw-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);pointer-events:none;z-index:10}
 .pw-hint{margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase;text-align:center}
 
+.pw-badge{position:absolute;right:5px;top:5px;width:16px;height:16px;border-radius:50%;background:rgba(22,21,15,.72);display:flex;align-items:center;justify-content:center}
+.pw-badge::after{content:"";border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent var(--paper);margin-left:2px}
+#lb .lb-media{display:flex;flex-direction:column;align-items:center;gap:12px}
+#lb .lb-media video,#lb .lb-media img{max-width:82vw;max-height:76vh;display:block;cursor:default}
+#lb .lb-cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#cfcbbe;text-align:center;max-width:70ch;line-height:1.6}
+#lb .lb-cap b{color:var(--paper);font-weight:500;text-transform:uppercase;letter-spacing:.12em}
+.sub-h{font-weight:800;font-size:clamp(26px,4vw,48px);letter-spacing:-.035em;line-height:.95;margin:86px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.sub-h small{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;color:var(--olive);text-transform:uppercase}
+.row .c-d a,.note a{border-bottom:1px solid var(--mute);transition:color .2s,border-color .2s}
+.row .c-d a:hover,.note a:hover{color:var(--olive);border-color:var(--olive)}
+.note{font-family:var(--mono);font-size:11px;line-height:1.8;letter-spacing:.04em;color:var(--mute);margin-top:22px;max-width:90ch}
+
+/* ── ITA ───────────────────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:54px}
+.stats>div{padding:22px 18px 20px 0;border-right:1px solid #B6B2A4}
+.stats>div+div{padding-left:18px}.stats>div:last-child{border-right:0}
+.stats b{display:block;font-weight:800;font-size:clamp(34px,5.4vw,72px);letter-spacing:-.045em;line-height:.9}
+.stats span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:10px;line-height:1.55}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2){border-right:0}.stats>div:nth-child(3){padding-left:0}.stats>div:nth-child(n+3){border-top:1px solid #B6B2A4}}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:860px){.years{grid-template-columns:1fr 1fr}}@media(max-width:520px){.years{grid-template-columns:1fr}}
+.yr{border:1px solid #B6B2A4;padding:18px 16px 20px;background:var(--paper);transition:background .25s,border-color .25s}
+.yr:hover{background:var(--paper-2);border-color:var(--ink)}
+.yr .g{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--olive);text-transform:uppercase}
+.yr h4{font-weight:700;font-size:19px;letter-spacing:-.01em;margin:10px 0 8px}
+.yr p{font-size:14px;line-height:1.55;color:#3c3a30}
+.yr .camp{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed #B6B2A4;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--mute);line-height:1.6}
+
+/* ── resume (inside Code) ──────────────────────────────── */
+.resume{margin-top:30px;border:1px solid var(--ink);background:var(--paper);padding:clamp(20px,4vw,48px)}
+.rs-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:2px solid var(--ink)}
+.rs-top h2{font-weight:800;font-size:clamp(34px,6vw,70px);letter-spacing:-.045em;line-height:.88}
+.rs-top .meta{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--mute);line-height:1.8;text-align:right}
+.rs-top .meta a:hover{color:var(--olive)}
+.rs-sec{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid #B6B2A4}
+.rs-sec:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:640px){.rs-sec{grid-template-columns:1fr;gap:10px}}
+.rs-sec>h3{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);padding-top:4px}
+.rs-item+.rs-item{margin-top:16px}
+.rs-item .hd{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.rs-item .hd b{font-weight:700;font-size:16.5px;letter-spacing:-.01em}
+.rs-item .hd i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.04em}
+.rs-item .role{font-size:14px;color:var(--olive);margin-top:2px}
+.rs-item ul{margin:7px 0 0 17px}.rs-item li{font-size:14px;line-height:1.55;margin-top:3px;color:#2c2a22}
+.rs-proj{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+@media(max-width:760px){.rs-proj{grid-template-columns:1fr}}
+.rs-proj .rs-item+.rs-item{margin-top:0}
+.rs-proj p{font-size:13.5px;line-height:1.5;color:#3c3a30;margin-top:3px}
+.rs-skills{font-size:14px;line-height:1.75}.rs-skills b{font-weight:600}
+.rs-actions{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:62px}
+.btn-line{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:10px 14px;transition:background .25s,color .25s}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+@media print{
+  body.print-resume{background:#fff}
+  body.print-resume::after,body.print-resume .bar,body.print-resume .trail,body.print-resume #lb{display:none!important}
+  body.print-resume main>.view{display:none!important}
+  body.print-resume #code{display:block!important;padding:0}
+  body.print-resume #code .stagger>*{display:none!important;animation:none!important}
+  body.print-resume #code .stagger>.resume{display:block!important;border:0;padding:0;margin:0;background:#fff}
+  @page{margin:14mm}
+  body.print-resume .rs-sec{break-inside:avoid;padding:12px 0}
+  body.print-resume .rs-item li,body.print-resume .rs-proj p{font-size:11.5px}
+}
+
+/* ── Capstone ──────────────────────────────────────────── */
+.cap-hero{position:relative;margin-top:46px;border:1px solid var(--ink);overflow:hidden;background:var(--ink);aspect-ratio:16/9;max-height:78vh;width:100%}
+.cap-hero video{width:100%;height:100%;object-fit:cover;display:block}
+.cap-hero .tag-l{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1px solid var(--ink);padding:4px 8px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #B6B2A4;margin-top:0}
+.facts>div{padding:16px 14px 16px 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;line-height:1.6;color:var(--mute);text-transform:uppercase}
+.facts>div b{display:block;color:var(--ink);font-family:var(--sans);font-size:16px;letter-spacing:-.01em;text-transform:none;font-weight:600;margin-top:3px}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+.steps{margin-top:30px;border-top:1px solid var(--ink)}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);padding:34px 0;border-bottom:1px solid #B6B2A4;align-items:start}
+@media(max-width:860px){.step{grid-template-columns:44px 1fr}.step .st-media{grid-column:1/-1}}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--olive);letter-spacing:.1em;padding-top:6px}
+.step h3{font-weight:800;font-size:clamp(22px,2.8vw,34px);letter-spacing:-.03em;line-height:1}
+.step .when{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:10px 0 14px;display:block}
+.step p{font-size:15px;line-height:1.6;margin-bottom:12px;max-width:56ch}
+.step p:last-child{margin-bottom:0}
+.st-media{display:grid;gap:10px}
+.st-media.two{grid-template-columns:1fr 1fr}.st-media.three{grid-template-columns:1fr 1fr 1fr}
+.st-media figure{position:relative;border:1px solid var(--ink);overflow:hidden;background:var(--paper-2);cursor:zoom-in}
+.st-media figure.wide{grid-column:1/-1}
+.st-media img,.st-media video{display:block;width:100%;height:100%;object-fit:cover}
+.st-media figcaption{position:absolute;left:8px;bottom:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--paper);border:1px solid #B6B2A4;padding:2px 6px;color:var(--ink)}
+.st-media .r169{aspect-ratio:16/9}.st-media .r43{aspect-ratio:4/3}.st-media .r45{aspect-ratio:4/5}.st-media .r11{aspect-ratio:1/1}
+.st-media .contain img{object-fit:contain;background:#fff}
+.mark{aspect-ratio:16/9;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,2.4vw,26px);overflow:hidden}
+.mark .al{font-weight:800;font-size:clamp(70px,11vw,160px);letter-spacing:-.06em;line-height:.78}
+.mark .def{font-size:12.5px;line-height:1.5;max-width:44ch;color:#3c3a30}
+.mark .def b{font-weight:700;color:var(--ink)}
+.mark .names{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--mute)}
+.mark .names s{color:#aaa59a}
+
 /* ── om symbol background ───────────────────────────────── */
 .om-bg{position:absolute;right:-3%;top:-5%;width:clamp(240px,34vw,500px);height:auto;transform:scaleX(1.42) scaleY(0.9);transform-origin:top right;opacity:.35;pointer-events:none;z-index:0;user-select:none}
 @media(max-width:560px){.om-bg{width:clamp(180px,52vw,300px);}}
@@ -188,7 +279,7 @@ body:not([data-view="home"]) .corner{display:none}
   <div class="brand" id="brand"><span class="glyph"></span>OM</div>
   <a class="back" id="back">← Index</a>
   <div class="corner">
-    <div class="ci"><div id="clock">--:--:--</div><div><b>07</b> — NODES</div></div>
+    <div class="ci"><div id="clock">--:--:--</div><div><b>08</b> — NODES</div></div>
     <svg class="spin" viewBox="0 0 24 24" fill="none">
       <line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/>
       <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/>
@@ -206,14 +297,15 @@ body:not([data-view="home"]) .corner{display:none}
       <div class="hero-note">OM · AUM&nbsp;&nbsp;ॐ<br><b>the sound of everything</b> — the whole of existence</div>
       <div class="home-hint">Select a node to enter.<br>A constellation, not a menu.</div>
       <div class="constellation" id="cz">
-        <svg class="cz-lines" id="czLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-        <button class="node" data-x="22" data-y="30" data-go="about"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">00</span><span class="ttl">About</span></span></button>
-        <button class="node" data-x="50" data-y="20" data-go="music"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">01</span><span class="ttl">Music</span></span></button>
-        <button class="node" data-x="74" data-y="38" data-go="philosophy"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">02</span><span class="ttl">Philosophy</span></span></button>
-        <button class="node" data-x="30" data-y="62" data-go="code"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">03</span><span class="ttl">Code</span></span></button>
-        <button class="node" data-x="60" data-y="70" data-go="photography"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">04</span><span class="ttl">Photography</span></span></button>
-        <button class="node" data-x="82" data-y="64" data-go="gallery"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">05</span><span class="ttl">Gallery</span></span></button>
-        <button class="node" data-x="46" data-y="50" data-go="info"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">06</span><span class="ttl">Info</span></span></button>
+        <svg class="cz-lines" id="czLines" aria-hidden="true"></svg>
+        <button class="node" data-x="18" data-y="30" data-go="about"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">00</span><span class="ttl">About</span></span></button>
+        <button class="node" data-x="42" data-y="17" data-go="music"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">01</span><span class="ttl">Music</span></span></button>
+        <button class="node" data-x="64" data-y="26" data-go="philosophy"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">02</span><span class="ttl">Philosophy</span></span></button>
+        <button class="node" data-x="25" data-y="60" data-go="code"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">03</span><span class="ttl">Code</span></span></button>
+        <button class="node" data-x="55" data-y="69" data-go="portfolio"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">04</span><span class="ttl">Portfolio</span></span></button>
+        <button class="node" data-x="79" data-y="63" data-mx="68" data-my="59" data-go="ita"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">05</span><span class="ttl">ITA</span></span></button>
+        <button class="node" data-x="43" data-y="45" data-go="info"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">06</span><span class="ttl">Info</span></span></button>
+        <button class="node" data-x="81" data-y="40" data-mx="62" data-my="38" data-go="capstone"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">07</span><span class="ttl">Capstone</span></span></button>
       </div>
     </div>
   </section>
@@ -271,49 +363,136 @@ body:not([data-view="home"]) .corner{display:none}
       <div class="row"><span class="c-i">001</span><span class="c-t">TravauXus</span><span class="c-d">Personal portfolio manager — tracking, organizing and surfacing what matters across a portfolio in one place.</span><span class="c-y">2025</span></div>
       <div class="row"><span class="c-i">002</span><span class="c-t">Tennis Betting Bot</span><span class="c-d">Automated model that ingests live tennis data and finds edges — a systems-thinking project as much as a betting one.</span><span class="c-y">2024</span></div>
       <div class="row"><span class="c-i">003</span><span class="c-t">Solana Trading Algorithm</span><span class="c-d">Systematic on-chain trading strategy built on Solana — rules over instinct, executed automatically.</span><span class="c-y">2024</span></div>
+      <div class="row"><span class="c-i">004</span><span class="c-t">ALdehyde</span><span class="c-d">The studio's own site: a real-time three.js glass terrarium, a draggable Work ring, LiDAR-style point clouds and a serverless contact-ticket system. My senior capstone — <a data-go="capstone">see the build →</a><span class="tag">three.js · WebGL · Vercel</span></span><span class="c-y">2026</span></div>
+      <div class="row"><span class="c-i">005</span><span class="c-t">Ryvi — iOS app</span><span class="c-d">Native nutrition-first app in SwiftUI on iOS 26's Liquid Glass, with a fitness trainer planned next. Companion to the Ryvi product site.<span class="tag">Swift · SwiftUI</span></span><span class="c-y">2026</span></div>
+      <div class="row"><span class="c-i">006</span><span class="c-t">ClipForge</span><span class="c-d">Paste a YouTube link, get vertical 9:16 clips of the best moments with burned-in captions and an optional AI-voiced hook. Stripe credits, a job queue on Postgres and an admin panel.<span class="tag">Next.js · Supabase · Stripe</span></span><span class="c-y">2026</span></div>
+      <div class="row"><span class="c-i">007</span><span class="c-t">Mac Room &amp; Pusto</span><span class="c-d">Two real-time 3D scenes in the browser: a blue-hour room whose vintage computer screen is the whole website, and a block of flats in falling snow. Every texture and sound in Mac Room is generated in code.<span class="tag">Real-time 3D</span></span><span class="c-y">2026</span></div>
+      <div class="row"><span class="c-i">008</span><span class="c-t">OM</span><span class="c-d">This site — a constellation instead of a menu, now with hanging strings that pull taut under the cursor.<span class="tag">Vanilla JS · physics</span></span><span class="c-y">2026</span></div>
     </div>
     <div class="grid2" style="margin-top:40px">
       <div class="body"><div class="k">Approach</div><p>Bias toward small, sharp tools that do one thing without friction. If a person who doesn't code can use it and trust it, it's done.</p></div>
-      <div class="body"><div class="k">Stack</div><p style="font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--mute)">Python · Rust · TypeScript<br>Solana · data pipelines · automation</p></div>
+      <div class="body"><div class="k">Stack</div><p style="font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--mute)">Python · Rust · TypeScript · JavaScript · Swift<br>three.js / WebGL · Next.js · Supabase · Stripe<br>Solana · data pipelines · automation</p></div>
     </div>
+
+    <div class="sub-h" id="resume-h">Resume <small>Every project, one page</small></div>
+    <div class="resume" id="resume">
+      <div class="rs-top">
+        <h2>Om Silwal</h2>
+        <div class="meta">Designer &amp; developer · Madison, WI<br><a href="mailto:poperwagger@gmail.com">poperwagger@gmail.com</a><br><a href="https://www.linkedin.com/in/om-silwal-a7a9683b7/" target="_blank" rel="noopener">linkedin.com/in/om-silwal</a></div>
+      </div>
+      <div class="rs-sec"><h3>Education</h3><div>
+        <div class="rs-item"><div class="hd"><b>Madison West High School</b><i>Senior · Madison, WI</i></div>
+          <ul><li>Senior capstone: ALdehyde, a mockup design studio (see Capstone).</li><li>Photography coursework across four units — composition, paired images, a short documentary and conceptual challenges; editing in Adobe.</li></ul></div>
+        <div class="rs-item"><div class="hd"><b>Information Technology Academy (ITA), UW–Madison</b><i>Madison cohort · 4-year program</i></div>
+          <ul><li>Pre-college program of UW–Madison's Division of Information Technology: technology exploration, leadership development and college preparation.</li><li>Creative technologies, AI &amp; machine-learning intro, photo/video production, ACT prep, college and scholarship application support, a technology portfolio.</li></ul></div>
+      </div></div>
+      <div class="rs-sec"><h3>Experience</h3><div>
+        <div class="rs-item"><div class="hd"><b>ALdehyde</b><i>2026 — present · Madison, WI</i></div><div class="role">Founder · Lead UI/UX designer</div>
+          <ul><li>Started a mockup design studio with Hamza (business outreach) and Kalden (UGC &amp; CRM) to give local businesses a real presence online.</li>
+          <li>Designed and built aldehyde.studio end to end: Figma wireframes → three.js terrarium, Work ring, LiDAR point clouds, ticket system; live on a custom domain via Vercel.</li>
+          <li>Produced 15 portfolio pieces, including concepts pitched to Madison businesses and social ads for the studio.</li></ul></div>
+        <div class="rs-item"><div class="hd"><b>Independent</b><i>2024 — present</i></div><div class="role">UI/UX design &amp; software</div>
+          <ul><li>6+ years of UI/UX design; building tools that give non-technical people a clean handle on messy systems — markets, portfolios, data.</li></ul></div>
+      </div></div>
+      <div class="rs-sec"><h3>Projects</h3><div class="rs-proj">
+        <div class="rs-item"><div class="hd"><b>ALdehyde studio site</b><i>2026</i></div><p>Glass terrarium in four climates, Work ring, Capitol point cloud, contact tickets.</p></div>
+        <div class="rs-item"><div class="hd"><b>Ryvi — product site</b><i>2026</i></div><p>Site for a $6M venture-funded produce-delivery project from 100health; scroll-driven isometric box.</p></div>
+        <div class="rs-item"><div class="hd"><b>Ryvi — UW design competition</b><i>2026</i></div><p>Competition entry: orbiting farm photos, pinned feature strip, farm sign-up tickets.</p></div>
+        <div class="rs-item"><div class="hd"><b>Ryvi — iOS app</b><i>2026</i></div><p>SwiftUI, iOS 26 Liquid Glass; nutrition first, fitness trainer next.</p></div>
+        <div class="rs-item"><div class="hd"><b>Avalon</b><i>2026</i></div><p>Landing page for a Wisconsin health and fitness app; a ticked wheel turns the page.</p></div>
+        <div class="rs-item"><div class="hd"><b>Travauxus</b><i>2025 — 26</i></div><p>Personal portfolio manager plus four product-site studies: dither stage, ASCII terminal, opening, squish cards.</p></div>
+        <div class="rs-item"><div class="hd"><b>Mac Room</b><i>2026</i></div><p>Interactive 3D portfolio: the computer screen in the room is the website.</p></div>
+        <div class="rs-item"><div class="hd"><b>Pusto</b><i>2026</i></div><p>Real-time 3D night scene: a block of flats in falling snow.</p></div>
+        <div class="rs-item"><div class="hd"><b>a5 Consulting</b><i>2026</i></div><p>Portfolio site with a morphing navigation shape, plus a two-sided business card.</p></div>
+        <div class="rs-item"><div class="hd"><b>Budd's Auto Repair</b><i>2026</i></div><p>Site concept for a Monroe Street garage: a point-cloud car comes apart by service.</p></div>
+        <div class="rs-item"><div class="hd"><b>Real G's Barbershop</b><i>2026</i></div><p>Redesign: sliding menu, barber photo stacks with price lists, real reviews and a map.</p></div>
+        <div class="rs-item"><div class="hd"><b>ClipForge</b><i>2026</i></div><p>YouTube → captioned vertical clips; Stripe credits, Postgres job queue, admin panel.</p></div>
+        <div class="rs-item"><div class="hd"><b>Tennis Betting Bot</b><i>2024</i></div><p>Ingests live tennis data and looks for pricing edges.</p></div>
+        <div class="rs-item"><div class="hd"><b>Solana Trading Algorithm</b><i>2024</i></div><p>Rules-based on-chain trading strategy, executed automatically.</p></div>
+        <div class="rs-item"><div class="hd"><b>OM — personal site</b><i>2026</i></div><p>This constellation site, with physics strings and the Portfolio wheel.</p></div>
+        <div class="rs-item"><div class="hd"><b>Business cards</b><i>2026</i></div><p>Om Silwal (dithered crow, flip for the back) and a5 Consulting (QR front).</p></div>
+      </div></div>
+      <div class="rs-sec"><h3>Skills</h3><div class="rs-skills">
+        <b>Design</b> — UI/UX, Figma wireframing, identity &amp; type, motion, photography, Adobe editing, video<br>
+        <b>Code</b> — JavaScript, TypeScript, HTML/CSS, three.js / WebGL, Python, Rust, Swift / SwiftUI, Next.js<br>
+        <b>Tools</b> — Vercel, Supabase, Stripe, Git / GitHub, ffmpeg<br>
+        <b>Also</b> — music production, business outreach, EN / RU sites
+      </div></div>
+    </div>
+    <div class="rs-actions"><span class="eyebrow">Last updated December 2026</span><button class="btn-line" id="printResume">Print / save resume as PDF ↓</button></div>
     <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 03</span></div>
   </div></section>
 
-  <!-- ═══ PHOTOGRAPHY ═══ -->
-  <section class="view section" id="photography"><div class="stagger">
-    <div class="sec-head"><h1>Photography</h1><span class="num">04 / CLASS</span></div>
-    <p class="lead">Four units of formal photographic study — from exposure basics to conceptual challenges. The work lives in the wheel below.</p>
+  <!-- ═══ PORTFOLIO (ALdehyde work) ═══ -->
+  <section class="view section" id="portfolio"><div class="stagger">
+    <div class="sec-head"><h1>Portfolio</h1><span class="num">04 / WORK</span></div>
+    <p class="lead">Selected work from <b>ALdehyde</b>, the design studio I started in Madison — product sites, local-business concepts, real-time 3D scenes and identity. The pieces live in the wheel below.</p>
     <div class="index">
-      <div class="row"><span class="c-i">01</span><span class="c-t">Foundations</span><span class="c-d">Non-focal points and off-centred focal points — learning to place the viewer's eye with intention rather than accident. Accompanied by foundational editing in Adobe: exposure, contrast, colour grading, cropping, and knowing when the image is already done.<span class="tag">Non-focal · Off-centre · Adobe</span></span><span class="c-y">UNIT 1</span></div>
-      <div class="row"><span class="c-i">02</span><span class="c-t">Dual Images</span><span class="c-d">Two photographs placed side-by-side on a white ground. The assignment isn't the individual shot — it's finding the pattern, rhythm or tension that only appears when the two images meet each other.<span class="tag">Pattern · White Ground · Pairs</span></span><span class="c-y">UNIT 2</span></div>
-      <div class="row"><span class="c-i">03</span><span class="c-t">A Day in the Life</span><span class="c-d">A short documentary — one day, one camera, everything it caught. Shot and edited entirely within the day. Find it in the wheel below: look for the play card.<span class="tag">Video · Documentary</span></span><span class="c-y">UNIT 3</span></div>
-      <div class="row"><span class="c-i">04</span><span class="c-t">Photo Challenges</span><span class="c-d">Four constrained briefs: <i>What does sound look like?</i> &nbsp;·&nbsp; First &amp; Last Name pictures &nbsp;·&nbsp; Same colour hue &nbsp;·&nbsp; Geometric shapes — each a problem of translation, not documentation.<span class="tag">Conceptual · Challenges</span></span><span class="c-y">UNIT 4</span></div>
+      <div class="row"><span class="c-i">01</span><span class="c-t">Product sites</span><span class="c-d">Ryvi, a $6M venture-funded produce-delivery project, its UW design competition entry, the Avalon health app, and four studies for Travauxus — dither stage, ASCII terminal, opening and squish cards.<span class="tag">Ryvi · Avalon · Travauxus</span></span><span class="c-y">WEB</span></div>
+      <div class="row"><span class="c-i">02</span><span class="c-t">Local business</span><span class="c-d">Built for Madison: a redesign for Real G's Barbershop and a concept for Budd's Auto Repair on Monroe Street, where a point-cloud car comes apart one service at a time.<span class="tag">Real G's · Budd's</span></span><span class="c-y">MADISON</span></div>
+      <div class="row"><span class="c-i">03</span><span class="c-t">Real-time 3D</span><span class="c-d">Mac Room, where a vintage computer's green-phosphor screen is the whole website, and Pusto, a block of flats in falling snow — both running live in the browser.<span class="tag">Mac Room · Pusto</span></span><span class="c-y">3D</span></div>
+      <div class="row"><span class="c-i">04</span><span class="c-t">Identity &amp; portfolio</span><span class="c-d">a5 Consulting's site and card, my own card, and this site — the constellation you came in through.<span class="tag">a5 · Cards · OM</span></span><span class="c-y">ID</span></div>
     </div>
     <div class="photo-wheel-wrap" id="photoWheelWrap">
       <div class="pw-orbit" id="pwOrbit"></div>
       <div class="photo-wheel" id="photoWheel"></div>
       <div class="pw-hub"></div>
     </div>
-    <p class="pw-hint">hover to pause &amp; expand · click image or ▶ to open</p>
-    <div class="body" style="margin-top:34px"><p>See the finished work in the <a data-go="gallery">→ Gallery</a>.</p></div>
+    <p class="pw-hint">hover to pause &amp; expand · click to open · ▶ plays the clip</p>
+    <div class="body" style="margin-top:34px"><p>How the studio itself was made is the <a data-go="capstone">→ Senior capstone</a>.</p></div>
     <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 04</span></div>
   </div></section>
 
-  <!-- ═══ GALLERY ═══ -->
-  <section class="view section" id="gallery"><div class="stagger">
-    <div class="sec-head"><h1>Gallery</h1><span class="num">05 / URBEX</span></div>
-    <p class="lead">Urban exploration — abandoned interiors, structure, light through broken glass. A growing digital archive. (Placeholders below — drop your photos in to fill it.)</p>
-    <div class="gal" id="gal">
-      <figure class="ph r1"><div class="ar"></div><figcaption>IMG_001 · URBEX</figcaption></figure>
-      <figure class="ph r2"><div class="ar"></div><figcaption>IMG_002 · URBEX</figcaption></figure>
-      <figure class="ph r3"><div class="ar"></div><figcaption>IMG_003 · URBEX</figcaption></figure>
-      <figure class="ph r4"><div class="ar"></div><figcaption>IMG_004 · URBEX</figcaption></figure>
-      <figure class="ph r5"><div class="ar"></div><figcaption>IMG_005 · URBEX</figcaption></figure>
-      <figure class="ph r2"><div class="ar"></div><figcaption>IMG_006 · URBEX</figcaption></figure>
-      <figure class="ph r3"><div class="ar"></div><figcaption>IMG_007 · URBEX</figcaption></figure>
-      <figure class="ph r1"><div class="ar"></div><figcaption>IMG_008 · URBEX</figcaption></figure>
-      <figure class="ph r4"><div class="ar"></div><figcaption>IMG_009 · URBEX</figcaption></figure>
+  <!-- ═══ ITA ═══ -->
+  <section class="view section" id="ita"><div class="stagger">
+    <div class="sec-head"><h1>ITA</h1><span class="num">05 / ACADEMY</span></div>
+    <p class="lead">The <b>Information Technology Academy</b> — a year-round pre-college program run by UW–Madison's Division of Information Technology. I was picked for the Madison cohort in 8th grade, and it has run alongside all four years of high school.</p>
+    <div class="statement" style="margin-top:44px">My way <em>into</em> <i>UW–Madison.</i></div>
+    <div class="grid2" style="margin-top:0">
+      <div class="body"><div class="k">Why I like it</div>
+        <p><b>The people.</b> ITA put me in a room with people I'd never have met otherwise — students from schools all over Madison who started together in 8th grade and have grown up through the program side by side. Working next to them every year is half of what makes it good.</p>
+        <p><b>The school.</b> UW–Madison has been my dream school for as long as I can remember. ITA is built to make students like me strong applicants there, and graduates who are admitted can become PEOPLE Scholars, eligible for a four-year tuition scholarship. It turned a goal into a path.</p>
+      </div>
+      <div class="body"><div class="k">How it helped me</div>
+        <p>It gave me reasons to build: a personal website, a technology portfolio, graphic design, audio, photo and video work — the habits that led straight to this site and to ALdehyde.</p>
+        <p>It also gave me the parts of college prep nobody hands you: ACT preparation, tutoring, help with applications and scholarships, financial literacy, and leadership and entrepreneurship training.</p>
+      </div>
     </div>
+
+    <div class="stats">
+      <div><b>2000</b><span>Founded in Madison<br>26 years of cohorts</span></div>
+      <div><b>30</b><span>Madison students chosen<br>each year, in 8th grade</span></div>
+      <div><b>97%</b><span>Of graduates accepted to<br>higher education</span></div>
+      <div><b>$0</b><span>Cost to students<br>and families</span></div>
+    </div>
+
+    <div class="sub-h">The program <small>What ITA is</small></div>
+    <div class="index">
+      <div class="row"><span class="c-i">01</span><span class="c-t">Mission</span><span class="c-d">“Through a triple focus on technology exploration, leadership development, and college preparation,” ITA gives high school students the skills, resources and support to become strong candidates for admission to UW–Madison.<span class="tag">Tech · Leadership · College prep</span></span><span class="c-y">WHY</span></div>
+      <div class="row"><span class="c-i">02</span><span class="c-t">Who it's for</span><span class="c-d">Low-income and first-generation students. Madison recruits 30 students in their last semester of 8th grade for four years; since 2013, the Oneida and Lac du Flambeau sites each take 15 students in 9th grade for three years.<span class="tag">Madison · Oneida · Lac du Flambeau</span></span><span class="c-y">WHO</span></div>
+      <div class="row"><span class="c-i">03</span><span class="c-t">Year-round</span><span class="c-d">Summer camps open each year, then virtual and in-person sessions run through the school year, with tutoring and community events. It's free — meals, lodging and required travel are covered.<span class="tag">Summer · School year</span></span><span class="c-y">HOW</span></div>
+      <div class="row"><span class="c-i">04</span><span class="c-t">PEOPLE Scholars</span><span class="c-d">Graduates admitted to UW–Madison become PEOPLE Scholars and may be eligible for a four-year, tuition-only scholarship, starting with the Summer Collegiate Experience before their first semester.<span class="tag">Scholarship</span></span><span class="c-y">AFTER</span></div>
+      <div class="row"><span class="c-i">05</span><span class="c-t">Outcomes</span><span class="c-d">More than 700 students enrolled since 2000. 369 graduates (60%) accepted to UW–Madison and 314 (51%) enrolled; over 97% go on to post-secondary education. In 2026, all 37 graduates headed to higher education, and 23 were admitted to UW–Madison.<span class="tag">By the numbers</span></span><span class="c-y">RESULT</span></div>
+    </div>
+
+    <div class="sub-h">Four years <small>Grade by grade</small></div>
+    <div class="years">
+      <div class="yr"><span class="g">9th grade</span><h4>Foundations</h4><p>Goal-setting and study strategies, creative technologies like graphic design and audio production, and an introduction to AI and machine learning. Students start a personal website.</p><span class="camp">Summer: LaunchPad Camp — digital literacy, cybersecurity awareness, creative tech</span></div>
+      <div class="yr"><span class="g">10th grade</span><h4>Building</h4><p>Sophomore year carries the freshman focus forward — creative technology, study strategies and the personal website — toward a real technology portfolio.</p><span class="camp">Summer: LaunchPad Camp — rising 9th &amp; 10th graders</span></div>
+      <div class="yr"><span class="g">11th grade</span><h4>Direction</h4><p>ACT preparation, college and career exploration, photography, photo editing and video production. Students begin refining a personal brand and professional presence.</p><span class="camp">Summer: Future Leaders Camp — resumes, mock interviews, career clusters</span></div>
+      <div class="yr"><span class="g">12th grade</span><h4>Launch</h4><p>Hands-on help with college applications and scholarships, self-directed tech projects for the portfolio, and financial literacy and independence.</p><span class="camp">Summer: College Kickstart Camp — leadership, entrepreneurship, a head start on applications</span></div>
+    </div>
+
+    <div class="sub-h">Essay help &amp; tutoring <small>Madison, WI</small></div>
+    <p class="lead" style="margin-top:22px;font-size:clamp(15px,1.6vw,18px)">The college essay is the part I'd have struggled with most on my own. These are the places in Madison that help — most of them free.</p>
+    <div class="index">
+      <div class="row"><span class="c-i">01</span><span class="c-t">ITA</span><span class="c-d">Tutoring during the school year, and in senior year hands-on support with the college application and scholarship process — which is where the essays live. College Kickstart Camp gives rising seniors a head start on applications.<span class="tag">Free · for ITA students</span></span><span class="c-y">ITA</span></div>
+      <div class="row"><span class="c-i">02</span><span class="c-t">Madison Writing Assistance</span><span class="c-d">The UW–Madison Writing Center's community program: free one-to-one help with any writing, college application essays included — open to high school students and their families.<span class="tag">Free · one-to-one</span></span><span class="c-y">UW</span></div>
+      <div class="row"><span class="c-i">03</span><span class="c-t">UW–Madison Admissions</span><span class="c-d">The admissions office's own guidance on the application essays — what the prompts are asking for, straight from the people who read them. <a href="https://admissions.wisc.edu/essays" target="_blank" rel="noopener">admissions.wisc.edu ↗</a><span class="tag">Official guidance</span></span><span class="c-y">UW</span></div>
+      <div class="row"><span class="c-i">04</span><span class="c-t">School counseling</span><span class="c-d">The counseling and college &amp; career staff at Madison high schools — West included — share UW–Madison personal-essay presentations, read drafts and keep you on top of deadlines.<span class="tag">Free · at school</span></span><span class="c-y">MMSD</span></div>
+      <div class="row"><span class="c-i">05</span><span class="c-t">PEOPLE &amp; Precollege</span><span class="c-d">UW–Madison's precollege programs publish college-readiness guides, and PEOPLE continues the support for ITA graduates once they're admitted.<span class="tag">After ITA</span></span><span class="c-y">UW</span></div>
+    </div>
+    <p class="note">ITA prepares students to be competitive applicants; it does not guarantee admission or in-state tuition at UW–Madison. Program facts from <a href="https://ita.it.wisc.edu/" target="_blank" rel="noopener">ita.it.wisc.edu</a>, its <a href="https://ita.it.wisc.edu/our-programs" target="_blank" rel="noopener">programs</a> and <a href="https://ita.it.wisc.edu/faq" target="_blank" rel="noopener">FAQ</a> pages, and <a href="https://it.wisc.edu/news/celebrating-2026-ita-graduates/" target="_blank" rel="noopener">DoIT's 2026 graduation news</a>. Contact: ita@doit.wisc.edu · 608-265-3145.</p>
     <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 05</span></div>
   </div></section>
 
@@ -331,6 +510,99 @@ body:not([data-view="home"]) .corner{display:none}
       <span>Concept: constellation index.<br>After the APES project.</span>
     </div>
     <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 06</span></div>
+  </div></section>
+
+  <!-- ═══ CAPSTONE ═══ -->
+  <section class="view section" id="capstone"><div class="stagger">
+    <div class="sec-head"><h1>Capstone</h1><span class="num">07 / SENIOR PROJECT</span></div>
+    <p class="lead">My senior capstone is <b>ALdehyde</b> — a mockup design studio based in Madison, and something I've wanted to create for a long time. This is how it went from a placeholder name to a live studio at aldehyde.studio.</p>
+    <div class="cap-hero"><video src="aldehyde/capstone/work-ad.mp4" poster="aldehyde/capstone/work-ad.jpg" muted loop playsinline autoplay preload="metadata" style="object-fit:contain;background:#d9d9d9"></video><span class="tag-l">ALdehyde — studio ad, 2026</span></div>
+    <div class="facts">
+      <div>Project<b>ALdehyde studio</b></div>
+      <div>Role<b>Founder · lead UI/UX</b></div>
+      <div>Built<b>Nov — Dec 2026</b></div>
+      <div>Live<b><a href="https://www.aldehyde.studio" target="_blank" rel="noopener">aldehyde.studio ↗</a></b></div>
+    </div>
+
+    <div class="grid2">
+      <div class="body"><div class="k">Why I made it</div>
+        <p>For years I've wanted a studio of my own — a place where design, code and 3D all live under one name instead of scattered across folders. ALdehyde is that place.</p>
+        <p>It's a <b>mockup design studio</b>: we design what a business's site and identity <i>could</i> be, build it as a working mockup, and show it to them. Madison is full of bakeries, barbers, garages and shops people love in person, with no website worth visiting. We build that outreach for them, by hand, one business at a time.</p>
+      </div>
+      <div class="body"><div class="k">What it had to prove</div>
+        <p>A capstone should stretch you. I wanted to take one idea all the way: research, naming, identity, wireframes, a real-time 3D site, a working contact system, client concepts, and a launch on a real domain — with a team.</p>
+        <p>I started it with <b>Hamza</b>, who runs business outreach, and <b>Kalden</b>, who handles UGC and CRM. I led the design and built the site.</p>
+      </div>
+    </div>
+
+    <div class="sub-h">The process <small>Nine steps, idea to launch</small></div>
+    <div class="steps">
+
+      <div class="step"><span class="n">01</span><div><h3>The idea</h3><span class="when">Research · early fall 2026</span>
+        <p>I walked Madison with a list: places I go every week, and whether they exist online. Most didn't, or had a page that hadn't been touched in years — while their customers were looking them up first.</p>
+        <p>That gap became the brief. Not an agency, but a small studio that makes the mockup first, so the owner can see it before they commit to anything.</p></div>
+        <div class="st-media"><figure class="r45" style="max-width:340px" data-lb="aldehyde/capstone/om.jpg" data-cap="Om Silwal — founder · lead UI/UX designer"><img src="aldehyde/capstone/om.jpg" alt="Om Silwal" loading="lazy" style="object-position:50% 25%"><figcaption>Founder</figcaption></figure></div></div>
+
+      <div class="step"><span class="n">02</span><div><h3>Name &amp; identity</h3><span class="when">Naming · Nov 2026</span>
+        <p>It started as a placeholder — <i>401!22@</i> — then became Aldehyde, A!dehyde, and finally <b>ALdehyde</b>, with a capital L so the wordmark opens on a solid “AL” block.</p>
+        <p>The name comes from organic chemistry: an aldehyde is a compound with an R−CH=O group, “dehydrogenated alcohol.” A studio is the same thing — a reaction, something made from simpler parts.</p></div>
+        <div class="st-media"><div class="mark"><span class="names"><s>401!22@</s> → <s>Aldehyde</s> → <s>A!dehyde</s> → ALdehyde</span><span class="al">AL</span><span class="def">In organic chemistry, an <b>aldehyde</b> (lat. <i>al</i>cohol <i>dehyd</i>rogenatum, dehydrogenated alcohol) is an organic compound containing a functional group with the structure R−CH=O.</span></div></div></div>
+
+      <div class="step"><span class="n">03</span><div><h3>Wireframes</h3><span class="when">Figma · Nov 2026</span>
+        <p>Before any code, every page was drawn in Figma: the home page, the Work page, the Studio page with its “Studio Facts” label, and the contact ticket.</p>
+        <p>The rule from the start: big type, lots of white, and one strong object per page.</p></div>
+        <div class="st-media two">
+          <figure class="r43 contain wide" data-lb="aldehyde/capstone/wf-home.jpg" data-cap="Home page wireframe"><img src="aldehyde/capstone/wf-home.jpg" alt="Home page wireframe" loading="lazy"><figcaption>Home</figcaption></figure>
+          <figure class="r43 contain" data-lb="aldehyde/capstone/wf-work.jpg" data-cap="Work page wireframe"><img src="aldehyde/capstone/wf-work.jpg" alt="Work page wireframe" loading="lazy"><figcaption>Work</figcaption></figure>
+          <figure class="r43 contain" data-lb="aldehyde/capstone/wf-facts.jpg" data-cap="Studio Facts — the studio described as a nutrition label"><img src="aldehyde/capstone/wf-facts.jpg" alt="Studio Facts wireframe" loading="lazy"><figcaption>Studio facts</figcaption></figure>
+        </div></div>
+
+      <div class="step"><span class="n">04</span><div><h3>The glass terrarium</h3><span class="when">three.js · Nov 11 — 13</span>
+        <p>The home page is a real-time 3D scene: a frosted glass cube full of foliage that cycles through four climates — sun, rain with lightning, fog and snow — every 14 seconds.</p>
+        <p>It renders in five passes: interior, volumetric fog, composite, blur chains, then a glass shader that blurs by thickness. When you open a page, the cube flies into the corner and becomes the home button.</p></div>
+        <div class="st-media three">
+          <figure class="r169 wide" data-lb="aldehyde/capstone/home.mp4" data-cap="Home — the glass terrarium"><video src="aldehyde/capstone/home.mp4" poster="aldehyde/capstone/home.jpg" muted loop playsinline preload="none"></video><figcaption>Home · video</figcaption></figure>
+          <figure class="r11" data-lb="aldehyde/capstone/cube-sun.jpg" data-cap="Climate: sun"><img src="aldehyde/capstone/cube-sun.jpg" alt="Cube in sun" loading="lazy"><figcaption>Sun</figcaption></figure>
+          <figure class="r11" data-lb="aldehyde/capstone/cube-fog.jpg" data-cap="Climate: fog"><img src="aldehyde/capstone/cube-fog.jpg" alt="Cube in fog" loading="lazy"><figcaption>Fog</figcaption></figure>
+          <figure class="r11" data-lb="aldehyde/capstone/cube-snow.jpg" data-cap="Climate: snow"><img src="aldehyde/capstone/cube-snow.jpg" alt="Cube in snow" loading="lazy"><figcaption>Snow</figcaption></figure>
+        </div></div>
+
+      <div class="step"><span class="n">05</span><div><h3>The Work ring</h3><span class="when">Interaction · Nov 18 — 21</span>
+        <p>Projects start in a single pile and spread onto an off-centre oval that turns slowly. Hover to stop it and read the name; drag to spin it; click to open a project in a viewer with its video, Prev / Next and sound.</p>
+        <p>Scroll down and the page turns black: a power-line pylon drawn as 104,000 points leans toward your cursor.</p></div>
+        <div class="st-media"><figure class="r169" data-lb="aldehyde/capstone/work.mp4" data-cap="Work — the project ring"><video src="aldehyde/capstone/work.mp4" poster="aldehyde/capstone/work.jpg" muted loop playsinline preload="none"></video><figcaption>Work · video</figcaption></figure></div></div>
+
+      <div class="step"><span class="n">06</span><div><h3>Studio &amp; team</h3><span class="when">People · Nov 21</span>
+        <p>Three portraits — Om, Hamza and Kalden — with a role and a short note under each. The cards lean toward the cursor, and clicking one opens it full size.</p></div>
+        <div class="st-media"><figure class="r169" data-lb="aldehyde/capstone/studio.mp4" data-cap="Studio — the team"><video src="aldehyde/capstone/studio.mp4" poster="aldehyde/capstone/studio.jpg" muted loop playsinline preload="none"></video><figcaption>Studio · video</figcaption></figure></div></div>
+
+      <div class="step"><span class="n">07</span><div><h3>Madison, in points</h3><span class="when">Point clouds · Nov 26</span>
+        <p>Below the team, the Studio page turns black and the Wisconsin State Capitol gathers in as a simulated LiDAR scan of 200,000 points, under “Madison, WI” and the reason we started.</p>
+        <p>Each cloud is drawn on a full-screen canvas so no point is ever clipped at a box edge.</p></div>
+        <div class="st-media"><figure class="r169" data-lb="aldehyde/capstone/capitol.mp4" data-cap="Studio — the Capitol point cloud"><video src="aldehyde/capstone/capitol.mp4" poster="aldehyde/capstone/capitol.jpg" muted loop playsinline preload="none"></video><figcaption>Capitol · video</figcaption></figure></div></div>
+
+      <div class="step"><span class="n">08</span><div><h3>Open a ticket</h3><span class="when">Contact system · Nov 15 — 22</span>
+        <p>Instead of a contact form, visitors open a <i>ticket</i>: a card with an email barcode, the aldehyde definition and a debossed AL mark, which tilts toward the cursor.</p>
+        <p>A serverless function checks it for spam (honeypot, timing, rate limits) and emails it to the studio. Every ticket gets a number like ALD-261119-WM6Y, and visitors can see whether theirs is Pending, Replied or Closed.</p></div>
+        <div class="st-media"><figure class="r43 contain" data-lb="aldehyde/capstone/wf-ticket.jpg" data-cap="The ticket"><img src="aldehyde/capstone/wf-ticket.jpg" alt="Ticket design" loading="lazy"><figcaption>Ticket</figcaption></figure></div></div>
+
+      <div class="step"><span class="n">09</span><div><h3>Clients &amp; launch</h3><span class="when">Outreach · Dec 2026</span>
+        <p>With the site live on its own domain, the studio started doing what it was made for: mockups for real Madison businesses — Budd's Auto Repair on Monroe Street, and Real G's Barbershop — plus a short ad cut for social.</p>
+        <p>Next: more local mockups, a written-up About page, and handing finished sites over to their owners to keep.</p></div>
+        <div class="st-media two">
+          <figure class="r169" data-lb="aldehyde/work/budds.mp4" data-cap="Budd's Auto Repair — site concept"><video src="aldehyde/work/budds.mp4" poster="aldehyde/work/budds.jpg" muted loop playsinline preload="none"></video><figcaption>Budd's</figcaption></figure>
+          <figure class="r169" data-lb="aldehyde/work/realgs.mp4" data-cap="Real G's Barbershop — redesign"><video src="aldehyde/work/realgs.mp4" poster="aldehyde/work/realgs.jpg" muted loop playsinline preload="none"></video><figcaption>Real G's</figcaption></figure>
+        </div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="body"><div class="k">What I learned</div>
+        <p>Shipping is its own skill. The cube looked finished on day three; making it load fast, work on a phone, never flicker and hand over cleanly took the next three weeks.</p>
+        <p>And design for a business is a conversation, not a reveal — the mockup is how that conversation starts.</p></div>
+      <div class="body"><div class="k">See it</div>
+        <p>The finished pieces are in the <a data-go="portfolio">→ Portfolio</a>, the code side is on the <a data-go="code">→ Resume</a>, and the studio itself is at <a href="https://www.aldehyde.studio" target="_blank" rel="noopener">aldehyde.studio ↗</a>.</p></div>
+    </div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 07</span></div>
   </div></section>
 </main>
 
@@ -398,49 +670,185 @@ const TRAIL_IMAGES = [
   document.getElementById('brand').addEventListener('click', ()=>navigate('home'));
   document.getElementById('back').addEventListener('click', ()=>navigate('home'));
 
-  /* ── lightbox ─────────────────────────────────────────── */
+  /* ── lightbox: images and videos, with a caption ───────── */
   const lb=document.getElementById('lb'), inner=document.getElementById('lbInner');
-  document.getElementById('gal').addEventListener('click', e=>{
-    const fig=e.target.closest('.ph'); if(!fig) return;
-    const img=fig.querySelector('img');
-    inner.innerHTML = img ? '' : 'NO IMAGE — swap this placeholder for an &lt;img&gt;';
-    if(img) inner.appendChild(img.cloneNode());
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function openLB(src, cap, poster){
+    const isVid=/\.(mp4|mov|webm)$/i.test(src);
+    inner.className='lb-media'; inner.style.cssText='background:none;border:0;padding:0';
+    inner.innerHTML=(isVid
+      ? '<video controls autoplay playsinline'+(poster?' poster="'+esc(poster)+'"':'')+'><source src="'+esc(src)+'" type="video/mp4"></video>'
+      : '<img src="'+esc(src)+'" alt="">')
+      + (cap?'<div class="lb-cap">'+cap+'</div>':'');
     lb.classList.add('open');
-  });
-  lb.addEventListener('click', ()=>{
+  }
+  function closeLB(){
     const vid=inner.querySelector('video');
-    if(vid){vid.pause();vid.src='';}
-    inner.innerHTML='';
-    lb.classList.remove('open');
+    if(vid){vid.pause();vid.removeAttribute('src');vid.load();}
+    inner.innerHTML=''; lb.classList.remove('open');
+  }
+  // clicks on the media itself (video controls, the picture) don't close it
+  lb.addEventListener('click', e=>{ if(e.target.closest('video,img')) return; closeLB(); });
+  document.addEventListener('keydown', e=>{
+    if(e.key!=='Escape') return;
+    if(lb.classList.contains('open')){ closeLB(); return; }
+    if(current!=='home') navigate('home');
   });
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ lb.classList.remove('open'); if(current!=='home') navigate('home'); }});
+  // capstone media: any figure with data-lb opens big
+  document.addEventListener('click', e=>{
+    const f=e.target.closest('figure[data-lb]'); if(!f) return;
+    const v=f.querySelector('video');
+    openLB(f.dataset.lb, f.dataset.cap?'<b>'+esc(f.dataset.cap)+'</b>':'', v&&v.getAttribute('poster'));
+  });
+  // capstone videos only play while on screen
+  const vio=new IntersectionObserver(es=>es.forEach(en=>{
+    const v=en.target;
+    if(en.isIntersecting){ if(v.preload==='none') v.preload='auto'; v.play().catch(()=>{}); } else v.pause();
+  }),{threshold:.25});
+  document.querySelectorAll('.st-media video,.cap-hero video').forEach(v=>vio.observe(v));
 
-  /* ── nodes: drift + lines + parallax ──────────────────── */
+  /* ── resume: print just the resume ────────────────────── */
+  document.getElementById('printResume').addEventListener('click',()=>{
+    document.body.classList.add('print-resume'); window.print();
+  });
+  addEventListener('afterprint',()=>document.body.classList.remove('print-resume'));
+
+  /* ── nodes + hanging strings ──────────────────────────────
+     Each node drifts slowly and sits on a spring; the cursor draws it in
+     a little (never pushes it away) and it wobbles back when you leave.
+     Each line is a verlet rope with slack, so it hangs under gravity.
+     Brushing the cursor through a rope swings it. Hovering a rope (or a
+     node it is tied to) pulls it taut: the slack goes, gravity lets go,
+     it stiffens straight and tugs its two nodes slightly toward each other. */
   const stage=document.getElementById('stage'), cz=document.getElementById('cz'), svg=document.getElementById('czLines');
+  const SVGNS='http://www.w3.org/2000/svg';
   const nodes=[...document.querySelectorAll('.node')];
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   nodes.forEach(n=>{
-    n._bx=parseFloat(n.dataset.x); n._by=parseFloat(n.dataset.y);
+    n._dX=parseFloat(n.dataset.x); n._dY=parseFloat(n.dataset.y);   // desktop spot
+    n._mX=parseFloat(n.dataset.mx||n.dataset.x); n._mY=parseFloat(n.dataset.my||n.dataset.y); // phone spot
+    n._bx=n._dX; n._by=n._dY;
     n._f1=.12+Math.random()*.18; n._f2=.07+Math.random()*.12;
     n._p1=Math.random()*6.28;     n._p2=Math.random()*6.28;
-    n._ax=9+Math.random()*9;      n._ay=9+Math.random()*9; n._ox=0; n._oy=0;
+    n._ax=RM?0:7+Math.random()*7; n._ay=RM?0:7+Math.random()*7;
+    n._dx=0; n._dy=0; n._vx=0; n._vy=0;   // spring offset from the drifting anchor
+    n._x=0; n._y=0;                        // final position, px inside the constellation
   });
-  const links=[[0,1],[1,2],[0,3],[3,4],[4,5],[1,6],[2,5],[6,3],[6,4],[6,2]];
-  const lineEls=links.map(([a,b])=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l._a=nodes[a];l._b=nodes[b];svg.appendChild(l);return l;});
-  let W=stage.clientWidth,H=stage.clientHeight;
-  addEventListener('resize',()=>{W=stage.clientWidth;H=stage.clientHeight;});
+  // 0 About · 1 Music · 2 Philosophy · 3 Code · 4 Portfolio · 5 ITA · 6 Info · 7 Capstone
+  const links=[[0,1],[1,2],[2,7],[7,5],[5,4],[4,3],[3,0],[1,6],[6,3],[6,4],[6,2],[4,7]];
+  const SEG=18, SLACK=.15, GRAV=.42;
+  const ropes=links.map(([a,b])=>{
+    const el=document.createElementNS(SVGNS,'path'); svg.appendChild(el);
+    const pts=Array.from({length:SEG+1},()=>({x:0,y:0,px:0,py:0}));
+    return {a:nodes[a],b:nodes[b],el,pts,t:0,hover:false,ready:false};
+  });
+  let W=cz.clientWidth,H=cz.clientHeight;
+  const sizeSvg=()=>{ W=cz.clientWidth; H=cz.clientHeight; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const narrow=W<600; nodes.forEach(n=>{ n._bx=narrow?n._mX:n._dX; n._by=narrow?n._mY:n._dY; }); };
+  sizeSvg(); addEventListener('resize',()=>{ sizeSvg(); ropes.forEach(r=>r.ready=false); });
+
+  // pointer, in constellation pixels
+  const M={x:-9999,y:-9999,vx:0,vy:0,in:false,t:0};
+  let hotNode=null, hotRope=null;
+  function segDist(px,py,ax,ay,bx,by){
+    const dx=bx-ax, dy=by-ay, l=dx*dx+dy*dy||1;
+    let t=((px-ax)*dx+(py-ay)*dy)/l; t=t<0?0:t>1?1:t;
+    const x=ax+dx*t-px, y=ay+dy*t-py; return Math.sqrt(x*x+y*y);
+  }
+  addEventListener('pointermove',e=>{
+    if(current!=='home') return;
+    const r=cz.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+    if(M.in){ M.vx=x-M.x; M.vy=y-M.y; } else { M.vx=M.vy=0; }
+    M.x=x; M.y=y; M.in=true; M.t=performance.now();
+    // which rope is under the cursor (only when not on a node). A taut rope lifts off the
+    // cursor, so a held rope stays held while the cursor is inside the band it hangs through.
+    if(hotRope && !hotNode){
+      const A=hotRope.pts[0], B=hotRope.pts[SEG], dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy)||1;
+      const u=((x-A.x)*dx+(y-A.y)*dy)/(L*L), off=Math.abs((x-A.x)*dy-(y-A.y)*dx)/L;
+      if(u>-.02 && u<1.02 && off<L*.26+18) return;
+    }
+    let best=null, bd=14;
+    if(!hotNode) ropes.forEach(rp=>{ const p=rp.pts; for(let i=0;i<SEG;i++){ const d=segDist(x,y,p[i].x,p[i].y,p[i+1].x,p[i+1].y); if(d<bd){bd=d;best=rp;} } });
+    if(best!==hotRope){ hotRope=best; ropes.forEach(rp=>rp.hover=rp===best); stage.classList.toggle('on-rope',!!best); }
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{ M.in=false; });
+  document.addEventListener('mouseout',e=>{ if(!e.relatedTarget){ M.in=false; if(hotRope){hotRope.hover=false;hotRope=null;stage.classList.remove('on-rope');} } });
+  nodes.forEach(n=>{
+    n.addEventListener('pointerenter',()=>{ hotNode=n; if(hotRope){hotRope.hover=false;hotRope=null;stage.classList.remove('on-rope');} });
+    n.addEventListener('pointerleave',()=>{ if(hotNode===n) hotNode=null; });
+  });
+
+  function seed(r){
+    const ax=r.a._x, ay=r.a._y, bx=r.b._x, by=r.b._y, L=Math.hypot(bx-ax,by-ay);
+    r.pts.forEach((p,i)=>{ const u=i/SEG; p.x=p.px=ax+(bx-ax)*u; p.y=p.py=ay+(by-ay)*u+Math.sin(u*Math.PI)*L*.18; });
+    r.ready=true;
+  }
+  let lastT=0;
   function loop(t){
-    const s=t/1000;
-    nodes.forEach(n=>{
-      n._ox=Math.sin(s*n._f1+n._p1)*n._ax+Math.sin(s*n._f2+n._p2)*n._ax*.4;
-      n._oy=Math.cos(s*n._f1+n._p1)*n._ay+Math.cos(s*n._f2+n._p2)*n._ay*.4;
-      n.style.left=n._bx+'%'; n.style.top=n._by+'%';
-      n.style.transform=`translate(${n._ox}px,${n._oy}px)`;
-    });
-    lineEls.forEach(l=>{
-      l.setAttribute('x1', l._a._bx+l._a._ox/W*100); l.setAttribute('y1', l._a._by+l._a._oy/H*100);
-      l.setAttribute('x2', l._b._bx+l._b._ox/W*100); l.setAttribute('y2', l._b._by+l._b._oy/H*100);
-    });
     requestAnimationFrame(loop);
+    if(current!=='home'){ lastT=t; return; }
+    const s=t/1000, k=Math.min(2,(t-(lastT||t))/16.67||1); lastT=t;
+    const fresh=M.in && performance.now()-M.t<90;
+
+    // ropes tug their nodes together a little when they're taut
+    nodes.forEach(n=>{ n._fx=0; n._fy=0; });
+    ropes.forEach(r=>{
+      if(r.t<.02) return;
+      const dx=r.b._x-r.a._x, dy=r.b._y-r.a._y, d=Math.hypot(dx,dy)||1, f=r.t*.9;
+      r.a._fx+=dx/d*f; r.a._fy+=dy/d*f; r.b._fx-=dx/d*f; r.b._fy-=dy/d*f;
+    });
+    // nodes: drift anchor + damped spring + gentle pull toward the cursor
+    nodes.forEach(n=>{
+      const ox=Math.sin(s*n._f1+n._p1)*n._ax+Math.sin(s*n._f2+n._p2)*n._ax*.4;
+      const oy=Math.cos(s*n._f1+n._p1)*n._ay+Math.cos(s*n._f2+n._p2)*n._ay*.4;
+      const ax=n._bx/100*W+ox, ay=n._by/100*H+oy;
+      let fx=-.05*n._dx+n._fx, fy=-.05*n._dy+n._fy;
+      if(M.in){
+        const cx=M.x-(ax+n._dx), cy=M.y-(ay+n._dy), d=Math.hypot(cx,cy), R=230;
+        if(d<R){ const fall=1-d/R, g=.026*fall*fall*(n===hotNode?1.6:1); fx+=cx*g; fy+=cy*g; }
+      }
+      n._vx=(n._vx+fx*k)*Math.pow(.86,k); n._vy=(n._vy+fy*k)*Math.pow(.86,k);
+      n._dx+=n._vx*k; n._dy+=n._vy*k;
+      n._x=ax+n._dx; n._y=ay+n._dy;
+      n.style.left=n._bx+'%'; n.style.top=n._by+'%';
+      n.style.transform=`translate(${ox+n._dx}px,${oy+n._dy}px)`;
+    });
+    // ropes: verlet integration with pinned ends
+    ropes.forEach(r=>{
+      if(!r.ready) seed(r);
+      const want=(r.hover||hotNode===r.a||hotNode===r.b)?1:0;
+      r.t+=(want-r.t)*(want?.16:.05)*k;
+      const P=r.pts, A=P[0], B=P[SEG];
+      A.x=A.px=r.a._x; A.y=A.py=r.a._y; B.x=B.px=r.b._x; B.y=B.py=r.b._y;
+      const L=Math.hypot(B.x-A.x,B.y-A.y), rest=L*(1+SLACK*(1-r.t))/SEG;
+      const g=GRAV*(1-.92*r.t)*k*k, damp=r.t>.5?.9:.985;
+      for(let i=1;i<SEG;i++){
+        const p=P[i]; let vx=(p.x-p.px)*damp, vy=(p.y-p.py)*damp;
+        if(fresh){ // the cursor brushes the string along with it
+          const d=Math.hypot(p.x-M.x,p.y-M.y);
+          if(d<46){ const f=(1-d/46)*.32; vx+=M.vx*f; vy+=M.vy*f; }
+        }
+        p.px=p.x; p.py=p.y; p.x+=vx; p.y+=vy+g;
+      }
+      const iters=10+Math.round(r.t*14);
+      for(let it=0;it<iters;it++){
+        for(let i=0;i<SEG;i++){
+          const p=P[i], q=P[i+1], dx=q.x-p.x, dy=q.y-p.y, d=Math.hypot(dx,dy)||1e-4, diff=(d-rest)/d*.5;
+          const ox=dx*diff, oy=dy*diff;
+          if(i>0){ p.x+=ox; p.y+=oy; } else { q.x-=ox; q.y-=oy; }
+          if(i+1<SEG){ q.x-=ox; q.y-=oy; } else if(i>0){ p.x+=ox; p.y+=oy; }
+        }
+        if(r.t>.05) for(let i=1;i<SEG;i++){ // stiffness: straighten toward the neighbours' midpoint
+          const p=P[i], m=r.t*.35; p.x+=((P[i-1].x+P[i+1].x)/2-p.x)*m; p.y+=((P[i-1].y+P[i+1].y)/2-p.y)*m;
+        }
+      }
+      let d=`M${P[0].x.toFixed(1)} ${P[0].y.toFixed(1)}`;
+      for(let i=1;i<SEG;i++){ const mx=(P[i].x+P[i+1].x)/2, my=(P[i].y+P[i+1].y)/2; d+=`Q${P[i].x.toFixed(1)} ${P[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`; }
+      d+=`L${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
+      r.el.setAttribute('d',d);
+      r.el.style.strokeWidth=(1.25+r.t*1.15).toFixed(2);
+      r.el.classList.toggle('hot',r.t>.35);
+    });
   }
   requestAnimationFrame(loop);
   let praf;
@@ -451,10 +859,6 @@ const TRAIL_IMAGES = [
       const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
       cz.style.transform=`translate(${x*-20}px,${y*-16}px)`;
     });
-  });
-  nodes.forEach(n=>{
-    n.addEventListener('mouseenter',()=>lineEls.forEach(l=>{if(l._a===n||l._b===n)l.classList.add('hot');}));
-    n.addEventListener('mouseleave',()=>lineEls.forEach(l=>l.classList.remove('hot')));
   });
 
   /* ── cursor deck: images stack beside cursor ──────────── */
@@ -485,98 +889,65 @@ const TRAIL_IMAGES = [
   const tick=()=>clock.textContent=new Date().toLocaleTimeString('en-GB');
   tick(); setInterval(tick,1000);
 
-  /* ── photography spinning wheel ──────────────────────── */
+  /* ── portfolio wheel: ALdehyde work ───────────────────── */
   {
-    const PW_BASE='apictures/';
-    const PW_PHOTOS=[
-      {f:"video/Video-1.mov",n:"Day in the Life",d:"Unit 3 · Video",type:"video"},
-      {f:"DSC00895.JPG",n:"DSC 00895",d:"Unit 1 · Foundations"},
-      {f:"DSC00897.JPG",n:"DSC 00897",d:"Unit 1 · Foundations"},
-      {f:"DSC00899.JPG",n:"DSC 00899",d:"Unit 1 · Foundations"},
-      {f:"DSC00900.JPG",n:"DSC 00900",d:"Unit 1 · Foundations"},
-      {f:"DSC00901.JPG",n:"DSC 00901",d:"Unit 1 · Foundations"},
-      {f:"IMG_0035.jpg",n:"IMG 0035",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0520.JPG",n:"IMG 0520",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0573.jpg",n:"IMG 0573",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0576.jpg",n:"IMG 0576",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0577.jpg",n:"IMG 0577",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0578.jpg",n:"IMG 0578",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0580.jpg",n:"IMG 0580",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0581.jpg",n:"IMG 0581",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0583 (1).jpg",n:"IMG 0583 1",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0584.jpg",n:"IMG 0584",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0585.jpg",n:"IMG 0585",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0586.jpg",n:"IMG 0586",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0587.jpg",n:"IMG 0587",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0589.jpg",n:"IMG 0589",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0591.jpg",n:"IMG 0591",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0593.jpg",n:"IMG 0593",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0598.jpg",n:"IMG 0598",d:"Unit 4 · Photo Challenges"},
-      {f:"IMG_0604.jpg",n:"IMG 0604",d:"Unit 4 · Photo Challenges"},
-      {f:"Macbook_dreamy.jpeg",n:"Macbook Dreamy",d:"Unit 1 · Foundations"},
-      {f:"OS_picture2.jpg",n:"OS Picture 2",d:"Unit 2 · Dual Images"},
-      {f:"OS_picture3.jpg",n:"OS Picture 3",d:"Unit 2 · Dual Images"},
-      {f:"OS_sign4.jpg",n:"OS Sign 4",d:"Unit 2 · Dual Images"},
-      {f:"OSbench.jpg",n:"OS Bench",d:"Unit 2 · Dual Images"},
-      {f:"OSclouds.jpeg",n:"OS Clouds",d:"Unit 2 · Dual Images"},
-      {f:"OSdog.jpeg",n:"OS Dog",d:"Unit 2 · Dual Images"},
-      {f:"OSstanding.jpg",n:"OS Standing",d:"Unit 2 · Dual Images"},
-      {f:"Yabujin.jpeg",n:"Yabujin",d:"Unit 1 · Foundations"},
-      {f:"cars_lot.jpeg",n:"Cars Lot",d:"Unit 1 · Foundations"},
-      {f:"geometry1.jpg",n:"Geometry 1",d:"Unit 4 · Photo Challenges"},
-      {f:"geometry2.jpg",n:"Geometry 2",d:"Unit 4 · Photo Challenges"},
-      {f:"geometry4.jpg",n:"Geometry 4",d:"Unit 4 · Photo Challenges"},
-      {f:"geomtetry3.jpg",n:"Geomtetry 3",d:"Unit 4 · Photo Challenges"},
-      {f:"lot.jpeg",n:"Lot",d:"Unit 1 · Foundations"},
-      {f:"pos-process.jpeg",n:"Pos Process",d:"Unit 1 · Foundations"},
-      {f:"vending.jpeg",n:"Vending",d:"Unit 1 · Foundations"},
-      {f:"yellowdoor.jpeg",n:"Yellowdoor",d:"Unit 1 · Foundations"}
+    const PW_BASE='aldehyde/work/';
+    // i: still (also the video's poster) · v: clip · b: back of a card · n: title · d: kind · x: description
+    const PW_WORK=[
+      {i:'ryvi.jpg',v:'ryvi.mp4',n:'Ryvi',d:'Venture-backed product site',x:'A $6 million venture-funded project from 100health: farm produce delivered to your door, with a macro tracker that scans what arrives. An isometric box lifts its lid and the produce rises out as you scroll.'},
+      {i:'travauxus-dither.jpg',v:'travauxus-dither.mp4',n:'Travauxus',d:'Product site · Dither stage',x:'A single dithered field: the mark becomes the price curve, the candles and the tape as you scroll.'},
+      {i:'mac-room.jpg',v:'mac-room.mp4',n:'Mac Room',d:'Interactive 3D portfolio',x:'A room at blue hour with a vintage compact computer on the desk. Scrolling walks you up to it, and its green-phosphor screen is the whole website. Every texture and sound is generated in code.'},
+      {i:'a5-consulting.jpg',v:'a5-consulting.mp4',n:'a5 Consulting',d:'Portfolio site',x:'A consultancy site built around a soft, morphing shape that holds the navigation, set against oversized display type.'},
+      {i:'pusto.jpg',v:'pusto.mp4',n:'Pusto',d:'Real-time 3D scene',x:'A night-time block of flats in falling snow, built as a browser scene with lit windows and drifting flakes.'},
+      {i:'avalon.jpg',v:'avalon.mp4',n:'Avalon',d:'Landing page · Health app',x:'Landing page for Avalon, a Wisconsin health and fitness app built around ancestral eating and local farms. A ticked wheel turns the page between Home, Info, Team and App.'},
+      {i:'budds.jpg',v:'budds.mp4',n:"Budd's Auto Repair",d:'Site concept · Auto repair',x:"A concept for a family-run garage on Monroe Street in Madison. A point-cloud car assembles under the name, then comes apart one system at a time as you scroll through the services."},
+      {i:'realgs.jpg',v:'realgs.mp4',n:"Real G's Barbershop",d:'Website redesign · Barbershop',x:"A redesign for a Madison barbershop. The menu slides the whole page aside, each barber gets a stack of photos and a price list, and the shop's real reviews and a dark map follow."},
+      {i:'om-card-1.jpg',b:'om-card-2.jpg',n:'Om Silwal',d:'Business card',x:'Oversized @Om Silwal, a dithered crow in flight and crosses as the only ornament. Front and back.'},
+      {i:'travauxus-ascii.jpg',v:'travauxus-ascii.mp4',n:'Travauxus',d:'Product site · ASCII terminal',x:'If it is a terminal, draw it like one: the curve, candles, tape and rug flags, all in ASCII.'},
+      {i:'ryvi-uw.jpg',v:'ryvi-uw.mp4',n:'Ryvi',d:'UW design competition entry',x:'Ryvi as entered in a UW design competition. Farm photos orbit the name and fly out as you scroll, and farms can raise a ticket to join the network.'},
+      {i:'om-site.jpg',v:'om-site.mp4',n:'OM',d:'Personal site',x:'This site: a constellation instead of a menu.'},
+      {i:'a5-card-1.jpg',b:'a5-card-2.jpg',n:'a5 Consulting',d:'Business card',x:'Oversized Ari*saini and a QR code on the front; the role, contact and three services on the back.'},
+      {i:'travauxus-opening.jpg',v:'travauxus-opening.mp4',n:'Travauxus',d:'Product site · Opening',x:'No splash screen and no scroll lock: the mark assembles while the page stays usable.'},
+      {i:'travauxus-squish.jpg',v:'travauxus-squish.mp4',n:'Travauxus',d:'Product site · Squish cards',x:'Cards that squish and stretch as you scroll, so the page feels physical.'}
     ];
     const pwWheel=document.getElementById('photoWheel');
     const pwOrbit=document.getElementById('pwOrbit');
     if(pwWheel){
-      PW_PHOTOS.forEach(p=>{
+      PW_WORK.forEach(p=>{
         const it=document.createElement('div'); it.className='pw-item';
         const ro=document.createElement('div'); ro.className='pw-rotor';
-        const isVid=p.type==='video';
-        const ca=document.createElement('div'); ca.className='pw-card'+(isVid?' pw-video':'');
-        if(isVid){
-          const play=document.createElement('div'); play.className='pw-play'; ca.appendChild(play);
-          const ov=document.createElement('div'); ov.className='pw-overlay';
-          ov.innerHTML='<div class="pw-name">'+p.n+'</div><div class="pw-desc">'+p.d+'</div>';
-          ca.appendChild(ov);
-          it.addEventListener('click',()=>{
-            inner.innerHTML='<video controls autoplay playsinline style="max-width:80vw;max-height:80vh;display:block"><source src="'+p.f+'" type="video/quicktime"><source src="'+p.f+'" type="video/mp4"></video>';
-            lb.classList.add('open');
-          });
-        } else {
-          const im=document.createElement('img');
-          im.src=PW_BASE+p.f.replace(/ /g,'%20').replace(/\(/g,'%28').replace(/\)/g,'%29');
-          im.alt=p.n; im.loading='lazy';
-          const ov=document.createElement('div'); ov.className='pw-overlay';
-          ov.innerHTML='<div class="pw-name">'+p.n+'</div><div class="pw-desc">'+p.d+'</div>';
-          ca.appendChild(im); ca.appendChild(ov);
-          it.addEventListener('click',()=>{
-            inner.innerHTML=''; const cl=im.cloneNode(); cl.style.cssText=''; inner.appendChild(cl); lb.classList.add('open');
-          });
-        }
+        const ca=document.createElement('div'); ca.className='pw-card';
+        const im=document.createElement('img'); im.src=PW_BASE+p.i; im.alt=p.n+' — '+p.d; im.loading='lazy';
+        const ov=document.createElement('div'); ov.className='pw-overlay';
+        ov.innerHTML='<div class="pw-name">'+esc(p.n)+'</div><div class="pw-desc">'+esc(p.d)+'</div>';
+        ca.appendChild(im);
+        if(p.v){ const bd=document.createElement('span'); bd.className='pw-badge'; ca.appendChild(bd); }
+        ca.appendChild(ov);
+        it.addEventListener('click',()=>{
+          const cap='<b>'+esc(p.n)+'</b> · '+esc(p.d)+'<br>'+esc(p.x);
+          if(p.v) openLB(PW_BASE+p.v, cap, PW_BASE+p.i);
+          else {
+            openLB(PW_BASE+p.i, cap);
+            if(p.b){ const back=document.createElement('img'); back.src=PW_BASE+p.b; back.alt=''; inner.insertBefore(back, inner.querySelector('.lb-cap'));
+              inner.querySelectorAll('img').forEach(x=>x.style.maxHeight='37vh'); }
+          }
+        });
         ro.appendChild(ca); it.appendChild(ro); pwWheel.appendChild(it);
       });
       const pwItems=[...pwWheel.querySelectorAll('.pw-item')];
       const pwN=pwItems.length;
       let pwAngle=0, pwPaused=false, pwLast=null;
       const PW_SPEED=0.013;
+      const pwWrap=document.getElementById('photoWheelWrap');
       const pwGetR=()=>{
-        const w=document.getElementById('photoWheelWrap');
-        const screenW=w?w.offsetWidth:window.innerWidth;
-        const minR=Math.ceil(pwN*82/(2*Math.PI));
-        return Math.max(minR,Math.min(520,screenW*0.40));
+        const screenW=pwWrap?pwWrap.offsetWidth:window.innerWidth;
+        const minR=Math.ceil(pwN*120/(2*Math.PI));
+        return Math.max(minR,Math.min(440,screenW*0.36));
       };
       let pwR=pwGetR();
-      const pwWrap=document.getElementById('photoWheelWrap');
       const pwSyncSize=()=>{
         if(pwOrbit){pwOrbit.style.width=pwOrbit.style.height=(pwR*2)+'px';}
-        if(pwWrap){pwWrap.style.height=Math.max(700,pwR*2+110)+'px';}
+        if(pwWrap){pwWrap.style.height=Math.max(560,pwR*2+150)+'px';}
       };
       pwSyncSize();
       addEventListener('resize',()=>{ pwR=pwGetR(); pwSyncSize(); });
@@ -584,20 +955,25 @@ const TRAIL_IMAGES = [
         it.addEventListener('mouseenter',()=>pwPaused=true);
         it.addEventListener('mouseleave',()=>pwPaused=false);
       });
-      const pwSection=document.getElementById('photography'); const pwFrame=ts=>{
+      const pwSection=document.getElementById('portfolio');
+      const pwFrame=ts=>{
+        requestAnimationFrame(pwFrame);
         if(pwLast===null) pwLast=ts;
         const dt=Math.min(ts-pwLast,100); pwLast=ts;
-        const pwVisible=pwSection&&pwSection.classList.contains('active'); if(!pwVisible){ pwLast=ts; requestAnimationFrame(pwFrame); return; } if(!pwPaused) pwAngle+=PW_SPEED*dt;
+        if(!pwSection.classList.contains('active')) return;
+        if(pwR===0||!pwWrap.offsetWidth) return;
+        if(!pwPaused) pwAngle+=PW_SPEED*dt;
         pwItems.forEach((it,i)=>{
           const a=pwAngle+(360/pwN)*i;
           const r=(a-90)*Math.PI/180;
           const x=Math.cos(r)*pwR, y=Math.sin(r)*pwR;
           it.style.transform='translate('+x+'px,'+y+'px) rotate('+a+'deg)';
-          it.querySelector('.pw-rotor').style.transform='rotate('+(-a)+'deg)';
+          it.firstChild.style.transform='rotate('+(-a)+'deg)';
         });
-        requestAnimationFrame(pwFrame);
       };
       requestAnimationFrame(pwFrame);
+      // the radius depends on the section's width, which is 0 while it's hidden
+      new MutationObserver(()=>{ if(pwSection.classList.contains('active')){ pwR=pwGetR(); pwSyncSize(); } }).observe(pwSection,{attributes:true,attributeFilter:['class']});
     }
   }
 })();
