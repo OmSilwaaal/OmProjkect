@@ -130,8 +130,6 @@ body:not([data-view="home"]) .corner{display:none}
 .classband .right{background:var(--sage);position:relative;border-left:1px solid var(--ink);min-height:240px;background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(22,21,15,.03) 22px 23px)}
 @media(max-width:760px){.classband .right{border-left:0;border-top:1px solid var(--ink)}}
 .classband .right span{position:absolute;left:12px;bottom:11px;font-family:var(--mono);font-size:10px;color:var(--ink);letter-spacing:.08em}
-.contact a.big{display:block;font-weight:800;font-size:clamp(30px,7vw,84px);letter-spacing:-.04em;line-height:1.02;border-bottom:1px solid #B6B2A4;padding:18px 0;transition:color .25s,padding-left .25s}
-.contact a.big:hover{color:var(--olive);padding-left:14px}
 .colophon{margin-top:78px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.05em;line-height:1.7}
 .backbar{margin-top:84px;padding-top:18px;border-top:1px solid #B6B2A4;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);gap:16px;flex-wrap:wrap}
 .backbar a{cursor:pointer}.backbar a:hover{color:var(--olive)}
@@ -171,12 +169,6 @@ body:not([data-view="home"]) .corner{display:none}
 .note{font-family:var(--mono);font-size:11px;line-height:1.8;letter-spacing:.04em;color:var(--mute);margin-top:22px;max-width:90ch}
 
 /* ── ITA ───────────────────────────────────────────────── */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:54px}
-.stats>div{padding:22px 18px 20px 0;border-right:1px solid #B6B2A4}
-.stats>div+div{padding-left:18px}.stats>div:last-child{border-right:0}
-.stats b{display:block;font-weight:800;font-size:clamp(34px,5.4vw,72px);letter-spacing:-.045em;line-height:.9}
-.stats span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:10px;line-height:1.55}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(2){border-right:0}.stats>div:nth-child(3){padding-left:0}.stats>div:nth-child(n+3){border-top:1px solid #B6B2A4}}
 .years{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 @media(max-width:860px){.years{grid-template-columns:1fr 1fr}}@media(max-width:520px){.years{grid-template-columns:1fr}}
 .yr{border:1px solid #B6B2A4;padding:18px 16px 20px;background:var(--paper);transition:background .25s,border-color .25s}
@@ -188,6 +180,7 @@ body:not([data-view="home"]) .corner{display:none}
 
 /* ── resume (inside Code) ──────────────────────────────── */
 .resume{margin-top:30px;border:1px solid var(--ink);background:var(--paper);padding:clamp(20px,4vw,48px)}
+#resume-h{scroll-margin-top:84px}
 .rs-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:2px solid var(--ink)}
 .rs-top h2{font-weight:800;font-size:clamp(34px,6vw,70px);letter-spacing:-.045em;line-height:.88}
 .rs-top .meta{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--mute);line-height:1.8;text-align:right}
@@ -252,6 +245,65 @@ body:not([data-view="home"]) .corner{display:none}
 .mark .def b{font-weight:700;color:var(--ink)}
 .mark .names{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--mute)}
 .mark .names s{color:#aaa59a}
+
+/* ── Info: contact form, socials, resume ───────────────── */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);margin-top:54px;align-items:start}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.cform{position:relative;border-top:1px solid var(--ink);padding-top:26px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:560px){.f-row{grid-template-columns:1fr;gap:0}}
+.fld{display:block;position:relative;margin-bottom:26px}
+.fld>span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;transition:color .3s}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:clamp(17px,1.6vw,21px);color:var(--ink);background:transparent;border:0;border-bottom:1px solid #B6B2A4;
+  padding:8px 0 10px;border-radius:0;outline:none;resize:vertical;transition:border-color .3s}
+.fld textarea{min-height:150px;line-height:1.5}
+.fld input::placeholder,.fld textarea::placeholder{color:#aaa597}
+/* focus: an olive line draws across under the field */
+.fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.fld:has(textarea)::after{bottom:4px}
+.fld:focus-within::after{transform:scaleX(1)}
+.fld:focus-within>span{color:var(--olive)}
+.fld.bad>span{color:#9a3b2c}.fld.bad input,.fld.bad textarea{border-color:#9a3b2c}
+.topics{border:0;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.topics legend{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;width:100%}
+.topics label{cursor:pointer}
+.topics input{position:absolute;opacity:0;pointer-events:none}
+.topics span{display:inline-block;padding:8px 14px;border:1px solid #B6B2A4;border-radius:999px;font-size:14px;transition:background .3s,color .3s,border-color .3s}
+.topics label:hover span{border-color:var(--ink)}
+.topics input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.topics input:focus-visible+span{outline:2px solid var(--olive);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.f-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.f-status{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);line-height:1.6;max-width:42ch;min-height:1.6em}
+.f-status.err{color:#9a3b2c}.f-status a{border-bottom:1px solid currentColor}
+.cform.sending .enter{pointer-events:none;opacity:.6}
+.cform.sending .arw svg{animation:sendNudge .8s var(--ease) infinite}
+@keyframes sendNudge{50%{transform:translateX(4px)}}
+.f-done{position:absolute;inset:26px 0 0;background:var(--paper);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility .6s}
+.f-done b{font-weight:800;font-size:clamp(36px,5vw,64px);letter-spacing:-.04em;line-height:.95}
+.f-done p{font-size:15.5px;line-height:1.55;color:#3c3a30}
+.cform.done .f-done{opacity:1;visibility:visible;transform:none}
+.cform.done>*:not(.f-done){opacity:0;transition:opacity .35s}
+.socials{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:20px}
+.soc{position:relative;width:58px;height:58px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);
+  isolation:isolate;transition:color .4s var(--ease),transform .4s var(--ease)}
+.soc::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .45s var(--ease);z-index:-1}
+.soc svg{width:21px;height:21px;transition:transform .45s var(--ease)}
+.soc-al span{font-weight:800;font-size:17px;letter-spacing:-.06em;transition:transform .45s var(--ease)}
+.soc:hover,.soc:focus-visible{color:var(--paper);transform:translateY(-3px)}
+.soc:hover::before,.soc:focus-visible::before{transform:scale(1)}
+.soc:hover svg,.soc:hover span{transform:scale(1.08)}
+.soc::after{content:attr(data-label);position:absolute;left:50%;top:100%;transform:translate(-50%,6px);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap;opacity:0;transition:opacity .3s,transform .3s}
+.soc:hover::after,.soc:focus-visible::after{opacity:1;transform:translate(-50%,10px)}
+.soc:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.c-resume{display:grid;gap:10px;border:1px solid var(--ink);padding:22px 22px 20px;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease)}
+.c-resume::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.c-resume:hover{color:var(--paper)}.c-resume:hover::before{transform:none}
+.c-resume .t{font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;line-height:.98}
+.c-resume .s{font-size:14px;line-height:1.5;opacity:.78}
+.c-resume .go{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);transition:color .45s,transform .45s var(--ease)}
+.c-resume:hover .go{color:var(--sage);transform:translateX(6px)}
 
 /* ── hello: the first screen ───────────────────────────── */
 .hello{position:fixed;inset:0;z-index:350;background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;
@@ -417,7 +469,7 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
       <div class="yr"><span class="g">03 · 3D &amp; motion</span><h4>Real-time</h4><p>three.js and WebGL shaders, point clouds, physics like the strings on the home page, scroll-driven animation and video editing.</p><span class="camp">three.js · WebGL · ffmpeg</span></div>
       <div class="yr"><span class="g">04 · Beyond the screen</span><h4>People &amp; craft</h4><p>Running a studio with a team, pitching local businesses, photography, and music production on the side.</p><span class="camp">Leadership · photo · music</span></div>
     </div>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 00</span></div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 00</span></div>
   </div></section>
 
   <!-- ═══ MUSIC ═══ -->
@@ -431,7 +483,7 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
       <div class="row"><span class="c-i">04</span><span class="c-t">Yung Lean</span><span class="c-d">Sad Boys. The blueprint for the melancholy-internet sound much of this descends from. Pioneer.<span class="tag">Origin</span></span><span class="c-y">SE</span></div>
       <div class="row"><span class="c-i">05</span><span class="c-t">In rotation</span><span class="c-d">feng, and a rotating cast of plugg / rage producers. <i>(edit this row to taste.)</i></span><span class="c-y">∞</span></div>
     </div>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 01</span></div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 01</span></div>
   </div></section>
 
   <!-- ═══ PHILOSOPHY ═══ -->
@@ -448,7 +500,7 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
         <p class="eyebrow" style="margin-top:30px;line-height:1.7;color:var(--olive)">If nothing is required of you, then everything is permitted to you. That's not nothing. That's the whole thing.</p>
       </div>
     </div>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 02</span></div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 02</span></div>
   </div></section>
 
   <!-- ═══ CODE ═══ -->
@@ -516,7 +568,7 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
       </div></div>
     </div>
     <div class="rs-actions"><span class="eyebrow">Last updated December 2026</span><button class="btn-line" id="printResume">Print / save resume as PDF ↓</button></div>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 03</span></div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 03</span></div>
   </div></section>
 
   <!-- ═══ PORTFOLIO (ALdehyde work) ═══ -->
@@ -536,76 +588,75 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
     </div>
     <p class="pw-hint">hover to pause &amp; expand · click to open · ▶ plays the clip</p>
     <div class="body" style="margin-top:34px"><p>How the studio itself was made is the <a data-go="capstone">→ Senior capstone</a>.</p></div>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 04</span></div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 04</span></div>
   </div></section>
 
   <!-- ═══ ITA ═══ -->
   <section class="view section" id="ita"><div class="stagger">
     <div class="sec-head"><h1>ITA</h1><span class="num">05 / ACADEMY</span></div>
-    <p class="lead">The <b>Information Technology Academy</b> — a year-round pre-college program run by UW–Madison's Division of Information Technology. I was picked for the Madison cohort in 8th grade, and it has run alongside all four years of high school.</p>
-    <div class="statement" style="margin-top:44px">My way <em>into</em> <i>UW–Madison.</i></div>
-    <div class="grid2" style="margin-top:0">
+    <p class="lead">The <b>Information Technology Academy</b> is a year-round pre-college program run by UW–Madison's Division of Information Technology. I was picked for the Madison cohort in 8th grade, it has run alongside all four years of high school, and it has become my way into UW–Madison.</p>
+    <div class="grid2">
       <div class="body"><div class="k">Why I like it</div>
         <p><b>The people.</b> ITA put me in a room with people I'd never have met otherwise — students from schools all over Madison who started together in 8th grade and have grown up through the program side by side. Working next to them every year is half of what makes it good.</p>
         <p><b>The school.</b> UW–Madison has been my dream school for as long as I can remember. ITA is built to make students like me strong applicants there, and graduates who are admitted can become PEOPLE Scholars, eligible for a four-year tuition scholarship. It turned a goal into a path.</p>
       </div>
       <div class="body"><div class="k">How it helped me</div>
         <p>It gave me reasons to build: a personal website, a technology portfolio, graphic design, audio, photo and video work — the habits that led straight to this site and to ALdehyde.</p>
-        <p>It also gave me the parts of college prep nobody hands you: ACT preparation, tutoring, help with applications and scholarships, financial literacy, and leadership and entrepreneurship training.</p>
+        <p>It also gave me the parts of college prep nobody hands you: ACT preparation, tutoring, help with college essays, applications and scholarships, and leadership and entrepreneurship training.</p>
       </div>
     </div>
-
-    <div class="stats">
-      <div><b>2000</b><span>Founded in Madison<br>26 years of cohorts</span></div>
-      <div><b>30</b><span>Madison students chosen<br>each year, in 8th grade</span></div>
-      <div><b>97%</b><span>Of graduates accepted to<br>higher education</span></div>
-      <div><b>$0</b><span>Cost to students<br>and families</span></div>
-    </div>
-
-    <div class="sub-h">The program <small>What ITA is</small></div>
-    <div class="index">
-      <div class="row"><span class="c-i">01</span><span class="c-t">Mission</span><span class="c-d">“Through a triple focus on technology exploration, leadership development, and college preparation,” ITA gives high school students the skills, resources and support to become strong candidates for admission to UW–Madison.<span class="tag">Tech · Leadership · College prep</span></span><span class="c-y">WHY</span></div>
-      <div class="row"><span class="c-i">02</span><span class="c-t">Who it's for</span><span class="c-d">Low-income and first-generation students. Madison recruits 30 students in their last semester of 8th grade for four years; since 2013, the Oneida and Lac du Flambeau sites each take 15 students in 9th grade for three years.<span class="tag">Madison · Oneida · Lac du Flambeau</span></span><span class="c-y">WHO</span></div>
-      <div class="row"><span class="c-i">03</span><span class="c-t">Year-round</span><span class="c-d">Summer camps open each year, then virtual and in-person sessions run through the school year, with tutoring and community events. It's free — meals, lodging and required travel are covered.<span class="tag">Summer · School year</span></span><span class="c-y">HOW</span></div>
-      <div class="row"><span class="c-i">04</span><span class="c-t">PEOPLE Scholars</span><span class="c-d">Graduates admitted to UW–Madison become PEOPLE Scholars and may be eligible for a four-year, tuition-only scholarship, starting with the Summer Collegiate Experience before their first semester.<span class="tag">Scholarship</span></span><span class="c-y">AFTER</span></div>
-      <div class="row"><span class="c-i">05</span><span class="c-t">Outcomes</span><span class="c-d">More than 700 students enrolled since 2000. 369 graduates (60%) accepted to UW–Madison and 314 (51%) enrolled; over 97% go on to post-secondary education. In 2026, all 37 graduates headed to higher education, and 23 were admitted to UW–Madison.<span class="tag">By the numbers</span></span><span class="c-y">RESULT</span></div>
-    </div>
-
-    <div class="sub-h">Four years <small>Grade by grade</small></div>
-    <div class="years">
-      <div class="yr"><span class="g">9th grade</span><h4>Foundations</h4><p>Goal-setting and study strategies, creative technologies like graphic design and audio production, and an introduction to AI and machine learning. Students start a personal website.</p><span class="camp">Summer: LaunchPad Camp — digital literacy, cybersecurity awareness, creative tech</span></div>
-      <div class="yr"><span class="g">10th grade</span><h4>Building</h4><p>Sophomore year carries the freshman focus forward — creative technology, study strategies and the personal website — toward a real technology portfolio.</p><span class="camp">Summer: LaunchPad Camp — rising 9th &amp; 10th graders</span></div>
-      <div class="yr"><span class="g">11th grade</span><h4>Direction</h4><p>ACT preparation, college and career exploration, photography, photo editing and video production. Students begin refining a personal brand and professional presence.</p><span class="camp">Summer: Future Leaders Camp — resumes, mock interviews, career clusters</span></div>
-      <div class="yr"><span class="g">12th grade</span><h4>Launch</h4><p>Hands-on help with college applications and scholarships, self-directed tech projects for the portfolio, and financial literacy and independence.</p><span class="camp">Summer: College Kickstart Camp — leadership, entrepreneurship, a head start on applications</span></div>
-    </div>
-
-    <div class="sub-h">Essay help &amp; tutoring <small>Madison, WI</small></div>
-    <p class="lead" style="margin-top:22px;font-size:clamp(15px,1.6vw,18px)">The college essay is the part I'd have struggled with most on my own. These are the places in Madison that help — most of them free.</p>
-    <div class="index">
-      <div class="row"><span class="c-i">01</span><span class="c-t">ITA</span><span class="c-d">Tutoring during the school year, and in senior year hands-on support with the college application and scholarship process — which is where the essays live. College Kickstart Camp gives rising seniors a head start on applications.<span class="tag">Free · for ITA students</span></span><span class="c-y">ITA</span></div>
-      <div class="row"><span class="c-i">02</span><span class="c-t">Madison Writing Assistance</span><span class="c-d">The UW–Madison Writing Center's community program: free one-to-one help with any writing, college application essays included — open to high school students and their families.<span class="tag">Free · one-to-one</span></span><span class="c-y">UW</span></div>
-      <div class="row"><span class="c-i">03</span><span class="c-t">UW–Madison Admissions</span><span class="c-d">The admissions office's own guidance on the application essays — what the prompts are asking for, straight from the people who read them. <a href="https://admissions.wisc.edu/essays" target="_blank" rel="noopener">admissions.wisc.edu ↗</a><span class="tag">Official guidance</span></span><span class="c-y">UW</span></div>
-      <div class="row"><span class="c-i">04</span><span class="c-t">School counseling</span><span class="c-d">The counseling and college &amp; career staff at Madison high schools — West included — share UW–Madison personal-essay presentations, read drafts and keep you on top of deadlines.<span class="tag">Free · at school</span></span><span class="c-y">MMSD</span></div>
-      <div class="row"><span class="c-i">05</span><span class="c-t">PEOPLE &amp; Precollege</span><span class="c-d">UW–Madison's precollege programs publish college-readiness guides, and PEOPLE continues the support for ITA graduates once they're admitted.<span class="tag">After ITA</span></span><span class="c-y">UW</span></div>
-    </div>
-    <p class="note">ITA prepares students to be competitive applicants; it does not guarantee admission or in-state tuition at UW–Madison. Program facts from <a href="https://ita.it.wisc.edu/" target="_blank" rel="noopener">ita.it.wisc.edu</a>, its <a href="https://ita.it.wisc.edu/our-programs" target="_blank" rel="noopener">programs</a> and <a href="https://ita.it.wisc.edu/faq" target="_blank" rel="noopener">FAQ</a> pages, and <a href="https://it.wisc.edu/news/celebrating-2026-ita-graduates/" target="_blank" rel="noopener">DoIT's 2026 graduation news</a>. Contact: ita@doit.wisc.edu · 608-265-3145.</p>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 05</span></div>
+    <p class="note">More about the program at <a href="https://ita.it.wisc.edu/" target="_blank" rel="noopener">ita.it.wisc.edu ↗</a></p>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 05</span></div>
   </div></section>
 
   <!-- ═══ INFO ═══ -->
   <section class="view section" id="info"><div class="stagger">
     <div class="sec-head"><h1>Info</h1><span class="num">06 / CONTACT</span></div>
-    <p class="lead">For collaborations, commissions, or to talk about any of the above.</p>
-    <div class="contact" style="margin-top:48px">
-      <a class="big" href="https://www.linkedin.com/in/om-silwal-a7a9683b7/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="big" href="mailto:poperwagger@gmail.com">Email ↗</a>
+    <p class="lead">For collaborations, commissions, or to talk about any of the above — send a message and I'll write back.</p>
+    <div class="contact-grid">
+      <form class="cform" id="cform" novalidate>
+        <div class="f-row">
+          <label class="fld"><span>Name</span><input name="name" autocomplete="name" maxlength="80" placeholder="Your name" required></label>
+          <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required></label>
+        </div>
+        <fieldset class="topics"><legend>What's it about?</legend>
+          <label><input type="radio" name="topic" value="Collaboration" checked><span>Collaboration</span></label>
+          <label><input type="radio" name="topic" value="A project"><span>A project</span></label>
+          <label><input type="radio" name="topic" value="ALdehyde"><span>ALdehyde</span></label>
+          <label><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
+        </fieldset>
+        <label class="fld"><span>Message</span><textarea name="message" rows="6" maxlength="4000" placeholder="Tell me what you have in mind." required></textarea></label>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="f-foot">
+          <p class="f-status" id="fStatus" role="status" aria-live="polite"></p>
+          <button class="enter" type="submit" id="fSend"><span class="roll"><b>Send message</b><b aria-hidden="true">Send message</b></span><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        </div>
+        <div class="f-done" id="fDone" aria-live="polite"><b>Thank you<span id="fDoneName"></span>.</b><p>Your message is on its way — I'll reply to the email you gave.</p><button type="button" class="btn-line" id="fAgain">Send another</button></div>
+      </form>
+
+      <aside class="c-side">
+        <div class="k">Elsewhere</div>
+        <div class="socials">
+          <a class="soc" href="https://www.linkedin.com/in/om-silwal-a7a9683b7/" target="_blank" rel="noopener" aria-label="LinkedIn" data-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a class="soc" href="https://github.com/OmSilwaaal" target="_blank" rel="noopener" aria-label="GitHub" data-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+          <a class="soc" href="mailto:poperwagger@gmail.com" aria-label="Email" data-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+          <a class="soc soc-al" href="https://www.aldehyde.studio" target="_blank" rel="noopener" aria-label="ALdehyde studio" data-label="ALdehyde"><span>AL</span></a>
+        </div>
+
+        <div class="k" style="margin-top:44px">Resume</div>
+        <a class="c-resume" data-go="code" data-scroll="resume-h">
+          <span class="t">Every project,<br>one page.</span>
+          <span class="s">Education, ALdehyde, 16 projects and skills — printable as a PDF.</span>
+          <span class="go">View resume →</span>
+        </a>
+      </aside>
     </div>
     <div class="colophon">
-      <span>2026 © OM<br>All rights reserved.</span>
+      <span>© 2026 Om Silwal<br>All rights reserved.</span>
       <span>Set in Schibsted Grotesk,<br>Outfit &amp; JetBrains Mono.</span>
       <span>Concept: constellation index.<br>After the APES project.</span>
     </div>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 06</span></div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 06</span></div>
   </div></section>
 
   <!-- ═══ CAPSTONE ═══ -->
@@ -698,7 +749,7 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
       <div class="body"><div class="k">See it</div>
         <p>The finished pieces are in the <a data-go="portfolio">→ Portfolio</a>, the code side is on the <a data-go="code">→ Resume</a>, and the studio itself is at <a href="https://www.aldehyde.studio" target="_blank" rel="noopener">aldehyde.studio ↗</a>.</p></div>
     </div>
-    <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 07</span></div>
+    <div class="backbar"><a data-go="home">← Constellation</a><span>© 2026 Om Silwal · OM — 07</span></div>
   </div></section>
 </main>
 
@@ -735,7 +786,9 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
 
   document.addEventListener('click', e=>{
     const g = e.target.closest('[data-go]');
-    if(g){ e.preventDefault(); navigate(g.dataset.go); }
+    if(g){ e.preventDefault(); navigate(g.dataset.go);
+      const to=g.dataset.scroll && document.getElementById(g.dataset.scroll);
+      if(to) setTimeout(()=>to.scrollIntoView({behavior:'smooth',block:'start'}), 700); }
   });
   document.getElementById('brand').addEventListener('click', ()=>navigate('home'));
   document.getElementById('back').addEventListener('click', ()=>navigate('home'));
@@ -776,6 +829,40 @@ body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .her
     if(en.isIntersecting){ if(v.preload==='none') v.preload='auto'; v.play().catch(()=>{}); } else v.pause();
   }),{threshold:.25});
   document.querySelectorAll('.st-media video,.cap-hero video').forEach(v=>vio.observe(v));
+
+  /* ── contact form → FormSubmit (no server needed) ─────── */
+  {
+    const form=document.getElementById('cform'), status=document.getElementById('fStatus');
+    const FORM_TO='https://formsubmit.co/ajax/poperwagger@gmail.com';
+    const shownAt=Date.now(), RL='om-contact';
+    const say=(msg,err)=>{ status.innerHTML=msg; status.classList.toggle('err',!!err); };
+    const mark=(el,bad)=>el.closest('.fld').classList.toggle('bad',bad);
+    form.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',()=>{ const f=el.closest('.fld'); if(f) f.classList.remove('bad'); }));
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const f=form.elements, name=f.name.value.trim(), email=f.email.value.trim(), message=f.message.value.trim(), topic=f.topic.value;
+      const okName=name.length>0, okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), okMsg=message.length>=5;
+      mark(f.name,!okName); mark(f.email,!okEmail); mark(f.message,!okMsg);
+      if(!okName||!okEmail||!okMsg){ say(!okEmail&&okName?'That email doesn’t look right.':'Please fill in your name, email and a message.',true); return; }
+      if(f._honey.value || Date.now()-shownAt<2500){ form.classList.add('done'); return; }   // bots: pretend it worked
+      const sent=JSON.parse(localStorage.getItem(RL)||'[]').filter(t=>Date.now()-t<36e5);
+      if(sent.length>=3){ say('You’ve sent a few messages already — please try again in a little while.',true); return; }
+      form.classList.add('sending'); say('Sending…');
+      try{
+        const res=await fetch(FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+          body:JSON.stringify({name,email,topic,message,_replyto:email,_subject:'OM site — '+topic+' from '+name,_template:'table',_captcha:'false'})});
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok || String(data.success)!=='true') throw new Error(data.message||res.status);
+        sent.push(Date.now()); localStorage.setItem(RL,JSON.stringify(sent));
+        document.getElementById('fDoneName').textContent=', '+name.split(' ')[0];
+        form.classList.add('done'); say('');
+      }catch(err){
+        const body=encodeURIComponent(message+'\n\n— '+name+' ('+email+')');
+        say('It didn’t send. You can <a href="mailto:poperwagger@gmail.com?subject='+encodeURIComponent(topic)+'&body='+body+'">email me directly</a> instead.',true);
+      }finally{ form.classList.remove('sending'); }
+    });
+    document.getElementById('fAgain').addEventListener('click',()=>{ form.reset(); form.classList.remove('done'); say(''); });
+  }
 
   /* ── resume: print just the resume ────────────────────── */
   document.getElementById('printResume').addEventListener('click',()=>{
