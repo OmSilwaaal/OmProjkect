@@ -10,9 +10,6 @@
 <style>
 /* ═══════════════════════════════════════════════════════════
    OM — single file
-   IMAGES: gallery + cursor-deck use placeholders.
-   · Gallery: replace a <figure class="ph"> inner with <img src="...">
-   · Cursor deck: fill TRAIL_IMAGES = ['a.jpg','b.jpg',...] in the script.
    · Replace [LINKEDIN-URL] and [EMAIL] in the Info section.
    ═══════════════════════════════════════════════════════════ */
 :root{
@@ -98,18 +95,6 @@ body:not([data-view="home"]) .corner{display:none}
 .hero-note b{color:var(--olive)}
 .home-hint{position:absolute;right:var(--pad);bottom:26px;z-index:6;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--mute);text-align:right;line-height:1.6;max-width:240px;text-transform:uppercase}
 
-/* ── cursor deck (stacked images beside cursor) ────────── */
-.trail{position:fixed;inset:0;z-index:300;pointer-events:none}
-.deck{position:fixed;left:0;top:0;will-change:transform}
-.card{position:absolute;left:0;top:0;width:clamp(108px,11vw,148px);aspect-ratio:4/5;transform-origin:bottom left;
-  opacity:0;border:1px solid var(--ink);overflow:hidden;background:var(--paper-2);
-  transition:opacity .4s ease,transform .5s var(--ease);
-  transform:translate(calc(56px + var(--i)*7px), calc(-50% - var(--i)*9px)) rotate(calc(var(--i)*-2deg)) scale(.55)}
-.card.in{opacity:1;transform:translate(calc(86px + var(--i)*7px), calc(-50% - var(--i)*9px)) rotate(calc(var(--i)*-2deg)) scale(1)}
-.card.out{opacity:0;transform:translate(calc(122px + var(--i)*7px), calc(-50% - var(--i)*9px)) rotate(calc(var(--i)*-2deg)) scale(.62)}
-.card .cap{position:absolute;left:6px;bottom:5px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink)}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card.t0{background:var(--sage)}.card.t1{background:var(--blush)}.card.t2{background:var(--sky)}.card.t3{background:var(--sand)}
 
 /* ── section components ─────────────────────────────────── */
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
@@ -227,7 +212,7 @@ body:not([data-view="home"]) .corner{display:none}
 .btn-line:hover{background:var(--ink);color:var(--paper)}
 @media print{
   body.print-resume{background:#fff}
-  body.print-resume::after,body.print-resume .bar,body.print-resume .trail,body.print-resume #lb{display:none!important}
+  body.print-resume::after,body.print-resume .bar,body.print-resume #lb{display:none!important}
   body.print-resume main>.view{display:none!important}
   body.print-resume #code{display:block!important;padding:0}
   body.print-resume #code .stagger>*{display:none!important;animation:none!important}
@@ -268,12 +253,107 @@ body:not([data-view="home"]) .corner{display:none}
 .mark .names{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--mute)}
 .mark .names s{color:#aaa59a}
 
+/* ── hello: the first screen ───────────────────────────── */
+.hello{position:fixed;inset:0;z-index:350;background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;
+  padding:18px var(--pad) 26px;overflow:hidden;clip-path:inset(0 0 0 0);
+  transition:clip-path 1s var(--ease)}
+.hello.out{clip-path:inset(0 0 100% 0);pointer-events:none}
+.hello.gone{display:none}
+body.intro{overflow:hidden}
+.hello .h-top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.7}
+.hello .h-top .brand{font-family:var(--sans);text-transform:none;letter-spacing:-.02em;color:var(--ink);cursor:default}
+.hello .h-top b{color:var(--ink);font-weight:500}
+.hello .h-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;padding-bottom:clamp(18px,4vh,46px)}
+@media(max-width:860px){.hello .h-main{grid-template-columns:1fr;align-items:start;align-content:center}}
+.hello .word{font-weight:800;font-size:clamp(92px,20vw,330px);letter-spacing:0;line-height:.8;display:flex;margin-left:0}
+/* each letter has its own mask; padding keeps the glyph whole, negative margins give the tight -.065em tracking */
+.hello .word span{display:inline-block;overflow:hidden;padding:0 .05em .06em;margin:0 -.0825em}
+.hello .word i{display:inline-block;font-style:normal;transform:translateY(108%);animation:hlRise 1.05s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.075s)}
+.hello .word i.dot{color:var(--olive)}
+@keyframes hlRise{to{transform:none}}
+.hello .sub{font-family:var(--outfit);font-weight:300;font-size:clamp(26px,3.6vw,52px);letter-spacing:-.02em;color:var(--olive);margin-top:clamp(8px,1.4vw,18px);
+  opacity:0;transform:translateX(-14px);animation:hlIn .9s var(--ease) .85s forwards}
+.hello .rule{height:1px;background:var(--ink);transform-origin:left;transform:scaleX(0);animation:hlRule 1.3s var(--ease) .7s forwards;margin-bottom:22px}
+@keyframes hlRule{to{transform:scaleX(1)}}
+@keyframes hlIn{to{opacity:1;transform:none}}
+.hello .fade{opacity:0;transform:translateY(12px);animation:hlIn .8s var(--ease) forwards;animation-delay:var(--d,1s)}
+.hello .h-info p{font-size:clamp(15px,1.35vw,18px);line-height:1.5;max-width:46ch;margin-bottom:12px}
+.hello .h-info p.small{font-size:13.5px;color:#4a483e}
+.hello .h-nodes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin:20px 0 26px;border-top:1px solid #B6B2A4}
+.hello .h-nodes li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #B6B2A4;font-size:14px;font-weight:500}
+.hello .h-nodes li span{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.1em;font-weight:400}
+.hello .h-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;line-height:1.7}
+/* the enter button: ink rises from below, the label rolls up, the arrow turns to point the way */
+.enter{position:relative;display:inline-flex;align-items:center;gap:16px;padding:10px 10px 10px 28px;border:1px solid var(--ink);border-radius:999px;
+  font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink);overflow:hidden;isolation:isolate;
+  transition:color .45s var(--ease),transform .35s var(--ease)}
+.enter::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:140%;background:var(--ink);z-index:-1;
+  border-radius:50% 50% 0 0/40% 40% 0 0;transform:translateY(105%);transition:transform .6s var(--ease),border-radius .6s var(--ease)}
+.enter:hover::before,.enter:focus-visible::before{transform:translateY(-14%);border-radius:0}
+.enter:hover,.enter:focus-visible{color:var(--paper)}
+.enter:active{transform:scale(.97)}
+.enter:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.enter .roll{display:block;height:1.2em;overflow:hidden;line-height:1.2}
+.enter .roll b{display:block;font-weight:600;transition:transform .55s var(--ease)}
+.enter:hover .roll b,.enter:focus-visible .roll b{transform:translateY(-100%)}
+.enter .arw{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;
+  transition:background .45s var(--ease),color .45s var(--ease),transform .6s var(--ease)}
+.enter .arw svg{width:18px;height:18px;transform:rotate(-45deg);transition:transform .6s var(--ease)}
+.enter:hover .arw,.enter:focus-visible .arw{background:var(--olive);transform:translateX(4px)}
+.enter:hover .arw svg,.enter:focus-visible .arw svg{transform:rotate(0)}
+.hello .content-out{transition:opacity .5s ease,transform .8s var(--ease)}
+.hello.out .content-out{opacity:0;transform:translateY(-50px)}
+/* the constellation comes up as the hello screen lifts away */
+body.intro #home .constellation,body.intro #home .hero-cut,body.intro #home .hero-note,body.intro #home .home-hint{opacity:0}
+#home .constellation,#home .hero-note,#home .home-hint{transition:opacity 1.1s ease .25s,transform 1s var(--ease)}
+#home .hero-cut{transition:opacity 1.2s ease .1s}
+@media(prefers-reduced-motion:reduce){
+  .hello .word i,.hello .sub,.hello .rule,.hello .fade{animation-duration:.01s!important;animation-delay:0s!important}
+  .hello{transition:opacity .4s}.hello.out{clip-path:none;opacity:0}
+}
+
 /* ── om symbol background ───────────────────────────────── */
 .om-bg{position:absolute;right:-3%;top:-5%;width:clamp(240px,34vw,500px);height:auto;transform:scaleX(1.42) scaleY(0.9);transform-origin:top right;opacity:.35;pointer-events:none;z-index:0;user-select:none}
 @media(max-width:560px){.om-bg{width:clamp(180px,52vw,300px);}}
 </style>
 </head>
-<body data-view="home">
+<body data-view="home" class="intro">
+
+<!-- ═══ HELLO: first screen ═══ -->
+<div class="hello" id="hello" role="dialog" aria-modal="true" aria-labelledby="helloWord">
+  <div class="h-top content-out">
+    <div class="brand fade" style="--d:.1s"><span class="glyph"></span>OM</div>
+    <div class="fade" style="--d:.25s;text-align:right">Madison, WI · <b id="helloClock">--:--</b><br>A personal site · 2026</div>
+  </div>
+  <div class="h-main content-out">
+    <div>
+      <h1 class="word" id="helloWord" aria-label="Hello."><span><i style="--i:0">H</i></span><span><i style="--i:1">e</i></span><span><i style="--i:2">l</i></span><span><i style="--i:3">l</i></span><span><i style="--i:4">o</i></span><span><i class="dot" style="--i:5">.</i></span></h1>
+      <div class="sub">nice to meet you, visitor.</div>
+    </div>
+    <div class="h-info">
+      <div class="rule"></div>
+      <p class="fade" style="--d:1.05s">I'm <b>Om Silwal</b> — a designer and developer in Madison, a senior at Madison West, founder of the ALdehyde studio and an ITA student aiming for UW–Madison.</p>
+      <p class="fade small" style="--d:1.2s">This site isn't a menu. It's a constellation: eight nodes tied together by strings. Hover a string and it pulls taut; select a node to step inside.</p>
+      <ul class="h-nodes">
+        <li class="fade" style="--d:1.3s"><span>00</span>Unique Qualities</li>
+        <li class="fade" style="--d:1.35s"><span>01</span>Music</li>
+        <li class="fade" style="--d:1.4s"><span>02</span>Philosophy</li>
+        <li class="fade" style="--d:1.45s"><span>03</span>Code &amp; resume</li>
+        <li class="fade" style="--d:1.5s"><span>04</span>Portfolio</li>
+        <li class="fade" style="--d:1.55s"><span>05</span>ITA</li>
+        <li class="fade" style="--d:1.6s"><span>06</span>Info</li>
+        <li class="fade" style="--d:1.65s"><span>07</span>Senior capstone</li>
+      </ul>
+      <div class="fade" style="--d:1.85s">
+        <button class="enter" id="enterBtn" type="button" aria-label="Enter the site"><span class="roll"><b>Enter the site</b><b aria-hidden="true">Enter the site</b></span><span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="h-bottom content-out">
+    <span class="fade" style="--d:2s">Best with a mouse · sound off · press Enter ↵</span>
+    <span class="fade" style="--d:2.05s">ॐ — the sound of everything</span>
+  </div>
+</div>
 
 <header class="bar">
   <div class="brand" id="brand"><span class="glyph"></span>OM</div>
@@ -298,7 +378,7 @@ body:not([data-view="home"]) .corner{display:none}
       <div class="home-hint">Select a node to enter.<br>A constellation, not a menu.</div>
       <div class="constellation" id="cz">
         <svg class="cz-lines" id="czLines" aria-hidden="true"></svg>
-        <button class="node" data-x="18" data-y="30" data-go="about"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">00</span><span class="ttl">About</span></span></button>
+        <button class="node" data-x="18" data-y="30" data-go="qualities"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">00</span><span class="ttl">Unique Qualities</span></span></button>
         <button class="node" data-x="42" data-y="17" data-go="music"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">01</span><span class="ttl">Music</span></span></button>
         <button class="node" data-x="64" data-y="26" data-go="philosophy"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">02</span><span class="ttl">Philosophy</span></span></button>
         <button class="node" data-x="25" data-y="60" data-go="code"><span class="hit"></span><span class="dot"></span><span class="lab"><span class="idx">03</span><span class="ttl">Code</span></span></button>
@@ -310,16 +390,32 @@ body:not([data-view="home"]) .corner{display:none}
     </div>
   </section>
 
-  <!-- ═══ ABOUT ═══ -->
-  <section class="view section" id="about"><div class="stagger">
-    <div class="sec-head"><h1>About</h1><span class="num">00 / INDEX</span></div>
+  <!-- ═══ UNIQUE QUALITIES ═══ -->
+  <section class="view section" id="qualities"><div class="stagger">
+    <div class="sec-head"><h1>Unique Qualities</h1><span class="num">00 / SELF</span></div>
     <p class="lead">Om — working across graphic design, art and philosophy, with a long-running practice in music and a habit of building things in code. Interested in the seams between disciplines: where a record cover is an argument, where a trading model is a kind of writing.</p>
+    <div class="index">
+      <div class="row"><span class="c-i">01</span><span class="c-t">I design it and build it</span><span class="c-d">Most people hand a design to someone else to build. I take it the whole way myself — from a Figma wireframe to a working site, down to the last hover state.<span class="tag">Design × Code</span></span><span class="c-y">BOTH</span></div>
+      <div class="row"><span class="c-i">02</span><span class="c-t">A founder already</span><span class="c-d">I started ALdehyde, a design studio, in high school with two classmates — and run it like a real one: a live domain, a ticket system, client mockups and a team with roles.<span class="tag">Initiative · Leadership</span></span><span class="c-y">STUDIO</span></div>
+      <div class="row"><span class="c-i">03</span><span class="c-t">At home in 3D</span><span class="c-d">Real-time scenes in the browser: a glass terrarium with four climates, LiDAR-style point clouds of the State Capitol, rooms where every texture and sound is generated in code.<span class="tag">three.js · WebGL</span></span><span class="c-y">3D</span></div>
+      <div class="row"><span class="c-i">04</span><span class="c-t">An eye from photo &amp; sound</span><span class="c-d">Four units of photography taught me where to put the viewer's eye; making music taught me that restraint is a design decision. Both show up in every layout.<span class="tag">Composition · Restraint</span></span><span class="c-y">EYE</span></div>
+      <div class="row"><span class="c-i">05</span><span class="c-t">Systems thinking</span><span class="c-d">Trading algorithms, a betting model, a portfolio manager — I like taking something messy and giving a non-technical person a clean handle on it.<span class="tag">Markets · Data</span></span><span class="c-y">LOGIC</span></div>
+      <div class="row"><span class="c-i">06</span><span class="c-t">Meaning by making</span><span class="c-d">Nothing is handed down, so I make things anyway — the making is the meaning. It's why I finish what I start. <a data-go="philosophy">More in Philosophy →</a><span class="tag">Philosophy</span></span><span class="c-y">WHY</span></div>
+    </div>
     <div class="grid2">
       <div class="body"><div class="k">Practice</div>
         <p>I treat design and code as the same act from two angles — both give form to something that didn't have one. Most of what I make starts as a question I can't stop turning over.</p>
         <p>Visual language: brutalist, clean, deliberate. Type that knows what it's doing, space that earns its keep, nothing decorative for its own sake.</p></div>
       <div class="body"><div class="k">Currently</div>
-        <p>Building software for non-technical people, shooting on the side, and listening to a lot of plugg. Available for collaborations and good arguments.</p></div>
+        <p>Running ALdehyde, finishing senior year, building software for non-technical people, shooting on the side, and listening to a lot of plugg. Available for collaborations and good arguments.</p></div>
+    </div>
+
+    <div class="sub-h">Skills <small>What I bring</small></div>
+    <div class="years">
+      <div class="yr"><span class="g">01 · Design</span><h4>UI / UX</h4><p>6+ years of interface design. Wireframing in Figma, layout and typography, identity and logo work, motion and micro-interactions.</p><span class="camp">Figma · Adobe · type · identity</span></div>
+      <div class="yr"><span class="g">02 · Code</span><h4>Front to back</h4><p>JavaScript and TypeScript, HTML/CSS, Python, Rust and Swift. Sites on Vercel, apps with Next.js, Supabase and Stripe, native iOS in SwiftUI.</p><span class="camp">JS · TS · Python · Rust · Swift</span></div>
+      <div class="yr"><span class="g">03 · 3D &amp; motion</span><h4>Real-time</h4><p>three.js and WebGL shaders, point clouds, physics like the strings on the home page, scroll-driven animation and video editing.</p><span class="camp">three.js · WebGL · ffmpeg</span></div>
+      <div class="yr"><span class="g">04 · Beyond the screen</span><h4>People &amp; craft</h4><p>Running a studio with a team, pitching local businesses, photography, and music production on the side.</p><span class="camp">Leadership · photo · music</span></div>
     </div>
     <div class="backbar"><a data-go="home">← Constellation</a><span>OM — 00</span></div>
   </div></section>
@@ -606,35 +702,9 @@ body:not([data-view="home"]) .corner{display:none}
   </div></section>
 </main>
 
-<div class="trail" id="trail"></div>
 <div id="lb"><span class="x">CLOSE [ESC]</span><div class="frame" id="lbInner">NO IMAGE</div></div>
 
 <script>
-/* ── PLACEHOLDER IMAGES for the cursor deck ────────────────
-   Leave empty for styled placeholders, or fill with paths:
-   const TRAIL_IMAGES = ['a.jpg','b.jpg',...] in the script.        */
-const TRAIL_IMAGES = [
-  'pictures_moving/12534192.jpeg',
-  'pictures_moving/672344419_17866990947655605_8334119995731214812_n.jpg',
-  'pictures_moving/702c2c4aaca6405bf1e430d8dfa3e4d2.1000x1000x1.png',
-  'pictures_moving/Brutalist-Architecture-26.1-jpg.webp',
-  'pictures_moving/DG.webp',
-  'pictures_moving/WEB-251215_BV_FAKEMINK_05_002.jpg.webp',
-  'pictures_moving/ab67616d00001e022822c6fa1d20afb002e5417f.jpeg',
-  'pictures_moving/ab67616d00001e0265ee509885af9d1e59ed7b55.jpeg',
-  'pictures_moving/ab67616d00001e0285c8dff551109d66f04fd687.jpeg',
-  'pictures_moving/ab67616d0000b273409360c504485808f44913fd.jpeg',
-  'pictures_moving/ab67616d0000b273961e4a23cf4c82e0a93cc823.jpeg',
-  'pictures_moving/images%20copy.jpeg',
-  'pictures_moving/images-3.jpeg',
-  'pictures_moving/images-4.jpeg',
-  'pictures_moving/images-5.jpeg',
-  'pictures_moving/images.jpeg',
-  'pictures_moving/images.png',
-  'pictures_moving/trail-1.png',
-  'pictures_moving/who%20is%20fakemink%20for%20the%20speakers.png.webp'
-];
-
 (function(){
   const views = [...document.querySelectorAll('.view')];
   const nodeFor = id => document.querySelector('.node[data-go="'+id+'"]');
@@ -734,9 +804,9 @@ const TRAIL_IMAGES = [
     n._dx=0; n._dy=0; n._vx=0; n._vy=0;   // spring offset from the drifting anchor
     n._x=0; n._y=0;                        // final position, px inside the constellation
   });
-  // 0 About · 1 Music · 2 Philosophy · 3 Code · 4 Portfolio · 5 ITA · 6 Info · 7 Capstone
+  // 0 Unique Qualities · 1 Music · 2 Philosophy · 3 Code · 4 Portfolio · 5 ITA · 6 Info · 7 Capstone
   const links=[[0,1],[1,2],[2,7],[7,5],[5,4],[4,3],[3,0],[1,6],[6,3],[6,4],[6,2],[4,7]];
-  const SEG=18, SLACK=.15, GRAV=.42;
+  const SEG=18, SLACK=.03, GRAV=.2;
   const ropes=links.map(([a,b])=>{
     const el=document.createElementNS(SVGNS,'path'); svg.appendChild(el);
     const pts=Array.from({length:SEG+1},()=>({x:0,y:0,px:0,py:0}));
@@ -765,7 +835,7 @@ const TRAIL_IMAGES = [
     if(hotRope && !hotNode){
       const A=hotRope.pts[0], B=hotRope.pts[SEG], dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy)||1;
       const u=((x-A.x)*dx+(y-A.y)*dy)/(L*L), off=Math.abs((x-A.x)*dy-(y-A.y)*dx)/L;
-      if(u>-.02 && u<1.02 && off<L*.26+18) return;
+      if(u>-.02 && u<1.02 && off<L*.14+18) return;
     }
     let best=null, bd=14;
     if(!hotNode) ropes.forEach(rp=>{ const p=rp.pts; for(let i=0;i<SEG;i++){ const d=segDist(x,y,p[i].x,p[i].y,p[i+1].x,p[i+1].y); if(d<bd){bd=d;best=rp;} } });
@@ -780,7 +850,7 @@ const TRAIL_IMAGES = [
 
   function seed(r){
     const ax=r.a._x, ay=r.a._y, bx=r.b._x, by=r.b._y, L=Math.hypot(bx-ax,by-ay);
-    r.pts.forEach((p,i)=>{ const u=i/SEG; p.x=p.px=ax+(bx-ax)*u; p.y=p.py=ay+(by-ay)*u+Math.sin(u*Math.PI)*L*.18; });
+    r.pts.forEach((p,i)=>{ const u=i/SEG; p.x=p.px=ax+(bx-ax)*u; p.y=p.py=ay+(by-ay)*u+Math.sin(u*Math.PI)*L*.1; });
     r.ready=true;
   }
   let lastT=0;
@@ -794,7 +864,7 @@ const TRAIL_IMAGES = [
     nodes.forEach(n=>{ n._fx=0; n._fy=0; });
     ropes.forEach(r=>{
       if(r.t<.02) return;
-      const dx=r.b._x-r.a._x, dy=r.b._y-r.a._y, d=Math.hypot(dx,dy)||1, f=r.t*.9;
+      const dx=r.b._x-r.a._x, dy=r.b._y-r.a._y, d=Math.hypot(dx,dy)||1, f=r.t*.35;
       r.a._fx+=dx/d*f; r.a._fy+=dy/d*f; r.b._fx-=dx/d*f; r.b._fy-=dy/d*f;
     });
     // nodes: drift anchor + damped spring + gentle pull toward the cursor
@@ -805,7 +875,7 @@ const TRAIL_IMAGES = [
       let fx=-.05*n._dx+n._fx, fy=-.05*n._dy+n._fy;
       if(M.in){
         const cx=M.x-(ax+n._dx), cy=M.y-(ay+n._dy), d=Math.hypot(cx,cy), R=230;
-        if(d<R){ const fall=1-d/R, g=.026*fall*fall*(n===hotNode?1.6:1); fx+=cx*g; fy+=cy*g; }
+        if(d<R){ const fall=1-d/R, g=.012*fall*fall*(n===hotNode?1.4:1); fx+=cx*g; fy+=cy*g; }
       }
       n._vx=(n._vx+fx*k)*Math.pow(.86,k); n._vy=(n._vy+fy*k)*Math.pow(.86,k);
       n._dx+=n._vx*k; n._dy+=n._vy*k;
@@ -821,12 +891,12 @@ const TRAIL_IMAGES = [
       const P=r.pts, A=P[0], B=P[SEG];
       A.x=A.px=r.a._x; A.y=A.py=r.a._y; B.x=B.px=r.b._x; B.y=B.py=r.b._y;
       const L=Math.hypot(B.x-A.x,B.y-A.y), rest=L*(1+SLACK*(1-r.t))/SEG;
-      const g=GRAV*(1-.92*r.t)*k*k, damp=r.t>.5?.9:.985;
+      const g=GRAV*(1-.92*r.t)*k*k, damp=r.t>.5?.88:.94;
       for(let i=1;i<SEG;i++){
         const p=P[i]; let vx=(p.x-p.px)*damp, vy=(p.y-p.py)*damp;
         if(fresh){ // the cursor brushes the string along with it
           const d=Math.hypot(p.x-M.x,p.y-M.y);
-          if(d<46){ const f=(1-d/46)*.32; vx+=M.vx*f; vy+=M.vy*f; }
+          if(d<36){ const f=(1-d/36)*.1; vx+=M.vx*f; vy+=M.vy*f; }
         }
         p.px=p.x; p.py=p.y; p.x+=vx; p.y+=vy+g;
       }
@@ -861,33 +931,26 @@ const TRAIL_IMAGES = [
     });
   });
 
-  /* ── cursor deck: images stack beside cursor ──────────── */
-  const layer=document.getElementById('trail');
-  const CAP=7, RATE=95;            // max cards in stack · ms between cards
-  let pool=0;
-  nodes.forEach(n=>{
-    const deck=document.createElement('div'); deck.className='deck'; layer.appendChild(deck);
-    let cards=[], tx=0,ty=0,x=0,y=0,raf=0,on=false,last=0;
-    const frame=()=>{ x+=(tx-x)*.2; y+=(ty-y)*.2; deck.style.transform=`translate(${x}px,${y}px)`; if(on) raf=requestAnimationFrame(frame); };
-    const reindex=()=>cards.forEach((c,i)=>c.style.setProperty('--i',i));
-    function drop(c){ c.classList.remove('in'); c.classList.add('out'); setTimeout(()=>c.remove(),520); }
-    function add(){
-      const c=document.createElement('div'); c.className='card t'+(pool%4);
-      if(TRAIL_IMAGES.length){ const im=document.createElement('img'); im.src=TRAIL_IMAGES[pool%TRAIL_IMAGES.length]; c.appendChild(im); }
-      else { const cap=document.createElement('span'); cap.className='cap'; cap.textContent='IMG_'+String(pool%24+1).padStart(2,'0'); c.appendChild(cap); }
-      pool++; deck.appendChild(c); cards.push(c); reindex();
-      requestAnimationFrame(()=>c.classList.add('in'));
-      if(cards.length>CAP) drop(cards.shift()), reindex();
-    }
-    n.addEventListener('pointerenter',e=>{ on=true; tx=x=e.clientX; ty=y=e.clientY; cancelAnimationFrame(raf); frame(); });
-    n.addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; const t=performance.now(); if(t-last>RATE){ last=t; add(); }});
-    n.addEventListener('pointerleave',()=>{ on=false; cancelAnimationFrame(raf); const out=cards; cards=[]; out.forEach((c,i)=>setTimeout(()=>drop(c), i*75)); });
-  });
-
   /* ── clock ────────────────────────────────────────────── */
-  const clock=document.getElementById('clock');
-  const tick=()=>clock.textContent=new Date().toLocaleTimeString('en-GB');
+  const clock=document.getElementById('clock'), hClock=document.getElementById('helloClock');
+  const tick=()=>{ const d=new Date(); clock.textContent=d.toLocaleTimeString('en-GB');
+    if(hClock) hClock.textContent=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'}); };
   tick(); setInterval(tick,1000);
+
+  /* ── hello: shown on every visit, lifts away on Enter ───── */
+  const hello=document.getElementById('hello'), enterBtn=document.getElementById('enterBtn');
+  if(hello){
+    let left=false;
+    const enter=()=>{
+      if(left) return; left=true;
+      hello.classList.add('out');
+      document.body.classList.remove('intro');
+      setTimeout(()=>{ hello.classList.add('gone'); hello.setAttribute('aria-hidden','true'); }, 1100);
+    };
+    enterBtn.addEventListener('click',enter);
+    // the Enter key works from anywhere on the hello screen
+    addEventListener('keydown',e=>{ if(!left && e.key==='Enter' && document.activeElement!==enterBtn) enter(); });
+  }
 
   /* ── portfolio wheel: ALdehyde work ───────────────────── */
   {
